@@ -459,25 +459,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative flex min-h-[290px] items-center justify-between overflow-hidden bg-green px-[13%] py-[63px] text-[#fbf8ee] before:absolute before:inset-[14px] before:border before:border-white/10 before:content-[''] max-[640px]:min-h-[300px] max-[640px]:flex-col max-[640px]:items-start max-[640px]:justify-center max-[640px]:gap-6 max-[640px]:px-[7%] max-[640px]:py-[50px]" id="visit">
-        <div>
-          <span className="text-[11px] font-bold text-[#d7b79a]">লেখক হোন বা পাঠক—আমরা কথা বলতে প্রস্তুত।</span>
-          <h2 className="mt-[14px] font-serif text-[clamp(37px,3.7vw,50px)] font-medium leading-[1.35] max-[640px]:text-[41px]">আপনার পরের অধ্যায়<br />শুরু হোক <em className="text-[#e2a27d] not-italic">আলাপে।</em></h2>
-        </div>
-        <button
-          className="relative z-[1] inline-flex min-h-[47px] items-center justify-center gap-[11px] rounded-sm bg-[#f5f0e5] px-[19px] text-[13px] font-semibold text-green transition hover:-translate-y-0.5 hover:bg-white"
-          type="button"
-          onClick={() => orderOnWhatsApp("আসসালামু আলাইকুম অন্ত্যমিল প্রকাশনী, আমার পরের পছন্দের বইটি খুঁজে পেতে একটু পরামর্শ চাই।")}
-        >
-          <WhatsAppIcon />
-          হোয়াটসঅ্যাপে কথা বলুন
-          <span aria-hidden="true">↗</span>
-        </button>
-        <span className="pointer-events-none absolute right-[4%] bottom-[-90px] text-[280px] leading-none text-white/[.07] max-[640px]:right-[-30px] max-[640px]:bottom-[-85px] max-[640px]:text-[210px]"><BookSymbol /></span>
-      </section>
-
       <footer className="border-t border-white/10 bg-[#351018] text-[#f3e7dd]">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-[1.2fr_.8fr_auto] items-center gap-10 px-[7.2%] py-9 max-[900px]:gap-6 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
+        <div className="mx-auto grid w-full grid-cols-[1.2fr_.8fr_1fr] items-center gap-10 px-[7.2%] py-9 max-[1000px]:gap-6 max-[1000px]:px-[5%] max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
           <div className="flex items-center gap-3 max-[760px]:col-span-2">
             <a className="inline-flex shrink-0 items-center" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
               <span className="grid h-[52px] w-[65px] place-items-center overflow-hidden rounded-[7px] bg-[#fffaf0] p-1">
@@ -487,13 +470,15 @@ export default function Home() {
             <p className="mb-0 max-w-[175px] border-l border-white/20 pl-3 text-[11px] leading-[1.7] text-[#d7c6ba] max-[640px]:max-w-[150px] max-[640px]:text-[10px]">বইয়ের পাতায় খুঁজে নিন আপনার পরের গল্প।</p>
           </div>
           <nav className="flex flex-col items-start gap-2.5 text-sm font-normal text-[#f3e7dd] max-[760px]:col-start-1 max-[760px]:row-start-2" aria-label="ফুটার নেভিগেশন">
+            <span className="mb-1 text-[11px] font-semibold text-[#d9b866]">দ্রুত লিংক</span>
+            <a className="transition-colors hover:text-orange" href="#top">হোম</a>
             <a className="transition-colors hover:text-orange" href="#books">বইয়ের সংগ্রহ</a>
-            <a className="transition-colors hover:text-orange" href="#publish">লেখকদের জন্য</a>
+            <a className="transition-colors hover:text-orange" href="#publish">পাণ্ডুলিপি পাঠান</a>
             <a className="transition-colors hover:text-orange" href="#about">আমাদের কথা</a>
             <a className="transition-colors hover:text-orange" href="#visit">যোগাযোগ</a>
           </nav>
-          <div className="flex flex-col items-start gap-2 max-[760px]:col-start-2 max-[760px]:row-start-2 max-[760px]:justify-self-end">
-            <span className="text-[11px] font-semibold text-[#d9b866]">ইমেইল</span>
+          <div id="visit" className="flex flex-col items-start gap-2 max-[760px]:col-start-2 max-[760px]:row-start-2">
+            <span className="text-[11px] font-semibold text-[#d9b866]">যোগাযোগ</span>
             <a className="inline-flex items-center gap-1.5 break-all text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866] max-[640px]:text-[9px]" href={`mailto:${publishingEmail}`}>
               <EmailIcon /> {publishingEmail}
             </a>
