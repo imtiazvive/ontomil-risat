@@ -121,14 +121,13 @@ export default function BookReader({ book }) {
     <main className="min-h-screen bg-cream px-[7.2%] pb-9 max-[640px]:px-[5%] max-[640px]:pb-[25px]">
       <header className="flex min-h-[76px] items-center justify-between border-b border-line max-[640px]:min-h-[65px]">
         <Link className="inline-flex items-center gap-2.5" href="/">
-          <img className="h-[50px] w-[46px] object-contain mix-blend-multiply max-[640px]:h-11 max-[640px]:w-10" src={withBasePath("/ontomil-logo.png")} alt="" width="46" height="50" />
-          <span className="flex flex-col leading-none"><strong className="font-serif text-xl font-semibold max-[640px]:text-lg">অন্ত্যমিল</strong><small className="mt-[5px] text-[11px]">প্রকাশনী</small></span>
+          <img className="h-[50px] w-[63px] rounded-md bg-[#fffaf0] p-1 object-contain max-[640px]:h-11 max-[640px]:w-[55px]" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
         </Link>
-        <Link className="inline-flex min-h-10 items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-[13px] text-[#657067] transition hover:border-green hover:text-green max-[640px]:min-h-9 max-[640px]:px-2 max-[640px]:text-[11px]" href="/#books">← বইয়ের সংগ্রহে ফিরুন</Link>
+        <Link className="inline-flex min-h-10 items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-[13px] text-[#6b5d59] transition hover:border-green hover:text-green max-[640px]:min-h-9 max-[640px]:px-2 max-[640px]:text-[11px]" href="/#books">← বইয়ের সংগ্রহে ফিরুন</Link>
       </header>
 
       <section className="px-4 pt-[34px] pb-[21px] text-center max-[640px]:px-0 max-[640px]:pt-[27px] max-[640px]:pb-[17px]">
-        <span className="text-[11px] font-bold text-[#a45b40]">বইয়ের নমুনা পাঠ</span>
+        <span className="text-[11px] font-bold text-[#8f2638]">বইয়ের নমুনা পাঠ</span>
         <h1 className="mt-2 mb-0.5 font-serif text-[clamp(29px,4vw,40px)] font-semibold leading-[1.4]">{book.title}</h1>
         <p className="mb-0 text-sm text-muted">লেখক: {book.author}</p>
         <div className="mx-auto mt-[17px] flex w-fit max-w-full items-center gap-[9px] border border-[#e6ddc9] bg-[#faf6ea] px-[13px] py-2 text-left text-[#71664f] max-[640px]:px-[9px] max-[640px]:py-[7px]">
@@ -168,10 +167,10 @@ export default function BookReader({ book }) {
             ref={(element) => { pageRefs.current[previewPages.length] = element; }}
           >
             <span className="mb-[17px] grid size-[54px] place-items-center rounded-full bg-[#f1eee6] text-green"><LockIcon /></span>
-            <span className="text-[11px] font-bold text-[#a45b40]">নমুনা পাঠ শেষ</span>
+            <span className="text-[11px] font-bold text-[#8f2638]">নমুনা পাঠ শেষ</span>
             <h2 className="mt-2 mb-[9px] font-serif text-[27px] font-semibold leading-[1.5] max-[640px]:text-[23px]">বাকি পাতাগুলো<br />লক করা আছে</h2>
             <p className="mb-[18px] text-[13px] text-muted">সম্পূর্ণ বইটি পেতে হোয়াটসঅ্যাপে অর্ডার করুন।</p>
-            <button className="inline-flex min-h-[47px] items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:bg-[#243c30]" type="button" onClick={() => orderOnWhatsApp(book)}>
+            <button className="inline-flex min-h-[47px] items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:bg-[#5a1b27]" type="button" onClick={() => orderOnWhatsApp(book)}>
               <WhatsAppIcon /> বইটি অর্ডার করুন · {formatPrice(book.price)}
             </button>
           </div>
@@ -189,7 +188,7 @@ export default function BookReader({ book }) {
           <div className="flex items-center gap-[7px] max-[640px]:order-first max-[640px]:w-full max-[640px]:justify-center" aria-label={`পৃষ্ঠা ${bengaliNumber(page)}; ৫টি বিনামূল্যের পৃষ্ঠা`}>
             {previewPages.map((_, index) => (
               <button
-                className={`grid size-[30px] place-items-center rounded-full border text-[11px] transition hover:-translate-y-0.5 ${page === index + 1 ? "border-green bg-green text-white" : page > index + 1 ? "border-[#9baa95] bg-paper text-green" : "border-[#ded9ce] bg-paper text-[#717469]"}`}
+                className={`grid size-[30px] place-items-center rounded-full border text-[11px] transition hover:-translate-y-0.5 ${page === index + 1 ? "border-green bg-green text-white" : page > index + 1 ? "border-[#c9ac83] bg-paper text-green" : "border-[#ded9ce] bg-paper text-[#717469]"}`}
                 key={index}
                 type="button"
                 onClick={() => goToPage(index + 1)}
@@ -198,7 +197,7 @@ export default function BookReader({ book }) {
                 {bengaliNumber(index + 1)}
               </button>
             ))}
-            <button className={`grid size-[30px] place-items-center rounded-full border transition ${isLocked ? "border-[#c9825f] bg-[#f6e8df] text-[#a45b40]" : "border-[#ded9ce] text-[#858579] hover:border-green hover:text-green"}`} type="button" onClick={() => goToPage(previewPages.length + 1)} aria-label="লক করা পৃষ্ঠা দেখুন">
+            <button className={`grid size-[30px] place-items-center rounded-full border transition ${isLocked ? "border-[#9f2d3d] bg-[#f6e8df] text-[#8f2638]" : "border-[#ded9ce] text-[#858579] hover:border-green hover:text-green"}`} type="button" onClick={() => goToPage(previewPages.length + 1)} aria-label="লক করা পৃষ্ঠা দেখুন">
               <LockIcon />
             </button>
           </div>
@@ -222,7 +221,7 @@ export default function BookReader({ book }) {
       <section className="mx-auto mt-10 w-full max-w-[1000px]" aria-labelledby="suggested-books-heading">
         <div className="mb-5 flex items-end justify-between gap-4 border-b border-[#dfdacd] pb-3 max-[640px]:items-start">
           <div>
-            <span className="text-[11px] font-bold text-[#a45b40]">আরও পড়ুন</span>
+            <span className="text-[11px] font-bold text-[#8f2638]">আরও পড়ুন</span>
             <h2 className="mb-0 mt-1 font-serif text-xl font-semibold" id="suggested-books-heading">আপনার জন্য কিছু বই</h2>
           </div>
           <span className="text-[11px] text-muted">প্রতিবার আসলে নতুন বই দেখানো হয়</span>
@@ -234,7 +233,7 @@ export default function BookReader({ book }) {
                 <img className="h-[92px] w-[66px] object-cover shadow-[2px_3px_8px_rgba(0,0,0,.15)]" src={withBasePath(suggestedBook.cover)} alt={`${suggestedBook.title} বইয়ের প্রচ্ছদ`} width="66" height="92" />
               </Link>
               <div className="min-w-0">
-                <span className="text-[10px] font-semibold text-[#a3684d]">{suggestedBook.category}</span>
+                <span className="text-[10px] font-semibold text-[#8f2638]">{suggestedBook.category}</span>
                 <h3 className="mb-1 mt-1 font-serif text-sm font-semibold leading-[1.5]">{suggestedBook.title}</h3>
                 <p className="mb-2 text-[10px] text-muted">{suggestedBook.author}</p>
                 <Link className="inline-flex min-h-8 items-center rounded-sm border border-[#dcd7cb] bg-paper px-2.5 text-[11px] transition hover:border-green hover:text-green" href={`/read/${suggestedBook.id}`}>নমুনা পড়ুন →</Link>
@@ -246,7 +245,7 @@ export default function BookReader({ book }) {
 
       <footer className="mx-auto mt-[23px] flex w-full max-w-[1000px] items-center justify-between gap-[14px] border-t border-[#dfdacd] pt-4 max-[640px]:flex-col max-[640px]:items-stretch">
         <Link className="inline-flex min-h-10 w-fit items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-xs text-[#657067] transition hover:border-green hover:text-green" href="/#books">← বইয়ের সংগ্রহে ফিরুন</Link>
-        <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-green px-4 text-xs font-semibold text-white transition hover:bg-[#243c30]" type="button" onClick={() => orderOnWhatsApp(book)}>
+        <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-green px-4 text-xs font-semibold text-white transition hover:bg-[#5a1b27]" type="button" onClick={() => orderOnWhatsApp(book)}>
           <WhatsAppIcon /> সম্পূর্ণ বই অর্ডার করুন · {formatPrice(book.price)}
         </button>
       </footer>

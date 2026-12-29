@@ -15,6 +15,8 @@ const categories = [
   "মুক্তিযুদ্ধ",
 ];
 
+const publishingEmail = "ontymilprokashoni@gmail.com";
+
 function formatPrice(price) {
   return `৳${price.toLocaleString("bn-BD")}`;
 }
@@ -55,6 +57,15 @@ function BagIcon() {
     <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none">
       <path d="M5 8h14l1 13H4L5 8Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function EmailIcon({ size = 16 }) {
+  return (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.7" />
+      <path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -134,15 +145,26 @@ export default function Home() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const authorName = formData.get("authorName");
-    const phone = formData.get("phone");
-    const bookTitle = formData.get("bookTitle");
+    const email = formData.get("email");
     const category = formData.get("category");
-    const manuscriptStatus = formData.get("manuscriptStatus");
     const summary = formData.get("summary");
+    const subject = `পাণ্ডুলিপি প্রকাশের প্রস্তাব — ${authorName}`;
+    const body = [
+      "আসসালামু আলাইকুম অন্ত্যমিল প্রকাশনী,",
+      "",
+      "আমি লেখক হিসেবে বই প্রকাশের প্রস্তাব পাঠাচ্ছি।",
+      "",
+      `লেখকের নাম: ${authorName}`,
+      `ইমেইল: ${email}`,
+      `বইয়ের ধরন: ${category}`,
+      `পাণ্ডুলিপির সংক্ষিপ্ত বিবরণ: ${summary}`,
+      "",
+      "পাণ্ডুলিপির ফাইলটি এই ইমেইলে সংযুক্ত করে পাঠাব।",
+    ]
+      .filter(Boolean)
+      .join("\n");
 
-    orderOnWhatsApp(
-      `আসসালামু আলাইকুম অন্ত্যমিল প্রকাশনী,\n\nআমি লেখক হিসেবে বই প্রকাশের প্রস্তাব দিতে চাই।\n\nলেখকের নাম: ${authorName}\nযোগাযোগ নম্বর: ${phone}\nবইয়ের নাম: ${bookTitle}\nবইয়ের ধরন: ${category}\nপাণ্ডুলিপির অবস্থা: ${manuscriptStatus}${summary ? `\nবই সম্পর্কে: ${summary}` : ""}\n\nপাণ্ডুলিপি প্রস্তুত থাকলে এই মেসেজ পাঠানোর পর WhatsApp-এ ফাইল হিসেবে পাঠাব। প্রকাশনার পরবর্তী ধাপ সম্পর্কে জানাবেন।`,
-    );
+    window.location.href = `mailto:${publishingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function changeQuantity(bookId, change) {
@@ -159,125 +181,152 @@ export default function Home() {
 
   return (
     <main className="min-h-screen">
-      <div className="flex min-h-[34px] items-center justify-center gap-3 bg-green px-5 py-2 text-xs text-[#f9f6ec]">
-        <span>লেখকের গল্প থেকে পাঠকের হাতে</span>
-        <span className="text-[#e6a47f]">·</span>
-        <span>বই প্রকাশে আপনার বিশ্বস্ত ঠিকানা</span>
-      </div>
-
-      <header className="sticky top-0 z-10 flex h-[82px] items-center justify-between border-b border-ink/10 bg-paper/95 px-[7.2%] backdrop-blur-xl max-[900px]:px-[5%] max-[640px]:h-[70px]">
-        <a className="group inline-flex shrink-0 items-center gap-2.5" href="#" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
-          <img className="h-[54px] w-[49px] object-contain mix-blend-multiply transition duration-300 group-hover:scale-105 max-[640px]:h-12 max-[640px]:w-11" src={withBasePath("/ontomil-logo.png")} alt="" width="49" height="54" />
-          <span className="flex flex-col leading-none">
-            <strong className="font-serif text-[22px] font-semibold max-[640px]:text-[18px]">অন্ত্যমিল</strong>
-            <small className="mt-[5px] text-[10px]">প্রকাশনী</small>
+      <header id="top" className="sticky top-0 z-10 flex h-[78px] items-center justify-between border-b border-white/10 bg-[#401018]/95 px-[7.2%] text-[#fffaf0] backdrop-blur-xl max-[1000px]:px-[5%] max-[640px]:h-[68px] max-[640px]:px-[4%]">
+        <a className="group inline-flex shrink-0 items-center" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
+          <span className="grid h-[56px] w-[70px] place-items-center overflow-hidden rounded-[8px] bg-[#fffaf0] p-1 shadow-[0_3px_9px_rgba(55,17,25,.2)] transition group-hover:-translate-y-0.5 max-[640px]:h-[48px] max-[640px]:w-[60px]">
+            <img className="h-full w-full object-contain" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
           </span>
         </a>
-        <nav className="flex gap-[30px] text-sm font-normal text-[#526055] max-[1000px]:gap-4 max-[760px]:hidden" aria-label="প্রধান নেভিগেশন">
-          <a className="transition-colors hover:text-orange" href="#books">বইসমূহ</a>
-          <a className="transition-colors hover:text-orange" href="#publish">লেখকদের জন্য</a>
-          <a className="transition-colors hover:text-orange" href="#about">আমাদের কথা</a>
-          <a className="transition-colors hover:text-orange" href="#visit">যোগাযোগ</a>
+        <nav className="flex gap-[27px] text-[13px] font-medium text-[#f3e7dd] max-[1050px]:gap-4 max-[760px]:hidden" aria-label="প্রধান নেভিগেশন">
+          <a className="transition-colors hover:text-[#d9b866]" href="#top">হোম</a>
+          <a className="transition-colors hover:text-[#d9b866]" href="#books">বইসমূহ</a>
+          <a className="transition-colors hover:text-[#d9b866]" href="#publish">লেখকবৃন্দ</a>
+          <a className="transition-colors hover:text-[#d9b866]" href="#about">আমাদের সম্পর্কে</a>
+          <a className="transition-colors hover:text-[#d9b866]" href="#visit">যোগাযোগ</a>
         </nav>
-        <div className="flex shrink-0 items-center gap-[18px] max-[640px]:gap-[9px]">
-          <a className="flex items-center gap-[7px] text-[13px] font-semibold text-green max-[640px]:grid max-[640px]:size-[34px] max-[640px]:place-items-center max-[640px]:rounded-full max-[640px]:border max-[640px]:border-line" href="#books" aria-label="বইসমূহ দেখুন">
-            <WhatsAppIcon size={16} />
-            <span className="max-[640px]:hidden">বই অর্ডার করুন</span>
-          </a>
+        <div className="flex shrink-0 items-center gap-3 max-[640px]:gap-2">
+          <label className="flex h-[38px] w-[202px] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 text-[#d9c9bd] max-[900px]:w-[165px] max-[640px]:hidden">
+            <SearchIcon />
+            <input
+              className="w-full min-w-0 border-0 bg-transparent p-0 text-[11px] text-white outline-none placeholder:text-[#d0bfb4]"
+              type="search"
+              placeholder="বই বা লেখক খুঁজুন..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              aria-label="বই বা লেখক খুঁজুন"
+            />
+          </label>
           <button
-            className="relative grid size-[38px] place-items-center border-0 bg-transparent"
+            className="relative inline-flex h-[40px] items-center gap-2 rounded-full bg-[#cda653] px-4 text-[13px] font-semibold text-[#351018] transition hover:bg-[#dfbd72] max-[640px]:size-[38px] max-[640px]:justify-center max-[640px]:p-0"
             type="button"
             onClick={() => setCartOpen(true)}
-            aria-label={`ব্যাগ খুলুন, ${formatNumber(cartCount)}টি বই`}
+            aria-label={`কার্ট খুলুন, ${formatNumber(cartCount)}টি বই`}
           >
             <BagIcon />
-            <span className="absolute -top-0 -right-0 grid size-4 place-items-center rounded-full bg-orange text-[9px] text-white">{formatNumber(cartCount)}</span>
+            <span className="max-[640px]:hidden">কার্ট</span>
+            <span className="absolute -top-1 -right-1 grid size-[18px] place-items-center rounded-full bg-[#fffaf0] text-[9px] font-bold text-[#45121b]">{formatNumber(cartCount)}</span>
           </button>
         </div>
       </header>
 
-      <section className="grid min-h-[570px] grid-cols-[.86fr_1.14fr] items-center gap-[6%] overflow-hidden px-[7.2%] py-[58px] max-[900px]:gap-[5%] max-[900px]:px-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-[30px] max-[760px]:px-[8%] max-[640px]:gap-[30px] max-[640px]:px-[6%] max-[640px]:pt-11 max-[640px]:pb-[34px]">
-        <div className="pl-[4.8%] pt-[15px] max-[900px]:pl-[1%] max-[760px]:pl-0 max-[640px]:p-0">
-          <span className="animate-settle-in flex items-center gap-[9px] text-[11px] font-bold text-[#6a7968] [animation-delay:80ms]"><span className="size-1.5 rounded-full bg-orange" /> অন্ত্যমিল প্রকাশনী · লেখক ও পাঠকের পাশে</span>
-          <h1 className="animate-settle-in mt-6 mb-4 font-serif text-[clamp(48px,5vw,72px)] font-medium leading-[1.35] [animation-delay:160ms] max-[640px]:mt-[18px] max-[640px]:text-[clamp(44px,11vw,62px)]">আপনার গল্প<br />পাঠকের <em className="text-orange not-italic">হাতে।</em></h1>
-          <p className="animate-settle-in mb-[25px] max-w-[370px] text-[15px] leading-[1.8] text-muted [animation-delay:240ms] max-[640px]:text-xs">
-            পছন্দের বই কিনুন, আর আপনার লেখা বই প্রকাশের প্রস্তাব দিন, দুটোই এখানে।
+      <section className="relative isolate grid min-h-[590px] grid-cols-[1.08fr_.92fr] items-center gap-[5%] overflow-hidden bg-[#401018] px-[7.2%] py-[55px] text-[#fffaf0] max-[1000px]:min-h-[550px] max-[1000px]:px-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-6 max-[760px]:px-[8%] max-[640px]:min-h-0 max-[640px]:gap-2 max-[640px]:px-[6%] max-[640px]:pt-12 max-[640px]:pb-8">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[.16]" style={{ backgroundImage: "radial-gradient(rgba(222,181,103,.55) 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_82%_40%,rgba(117,45,38,.44),transparent_54%)]" />
+        <div className="relative z-[1] pl-[2%] max-[760px]:pl-0">
+          <span className="animate-settle-in inline-flex items-center gap-2 rounded-full border border-[#c69b58]/35 bg-[#f2d189]/10 px-3.5 py-2 text-[11px] font-semibold text-[#e2c47d] [animation-delay:80ms]">
+            <BookSymbol /> সৃজনশীল ও মননশীল বাংলা প্রকাশনা
+          </span>
+          <h1 className="animate-settle-in mt-6 mb-4 font-serif text-[clamp(47px,5.3vw,72px)] font-semibold leading-[1.23] text-[#fffaf0] [animation-delay:160ms] max-[640px]:mt-5 max-[640px]:text-[clamp(43px,11vw,60px)]">
+            শব্দের বুননে,<br /><em className="text-[#d4ad61] not-italic">চিন্তার ছন্দে</em>
+          </h1>
+          <p className="animate-settle-in mb-7 max-w-[510px] text-[15px] leading-[1.9] text-[#e6d9cd] [animation-delay:240ms] max-[640px]:mb-5 max-[640px]:text-[13px]">
+            অন্ত্যমিল প্রকাশনী পাঠকদের হাতে তুলে দেয় সমসাময়িক ও কালজয়ী বাংলা সাহিত্য। গল্প, উপন্যাস, কবিতা ও প্রবন্ধের এক অনন্য সংগ্রহশালা।
           </p>
-
           <div className="flex flex-wrap items-center gap-3">
-            <a className="inline-flex min-h-[47px] items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#243c30]" href="#books">
-              পছন্দের বই কিনুন <span aria-hidden="true">↗</span>
+            <a className="inline-flex min-h-[49px] items-center justify-center gap-[10px] rounded-[10px] bg-[#cda653] px-5 text-[13px] font-bold text-[#351018] shadow-[0_5px_16px_rgba(15,4,7,.16)] transition hover:-translate-y-0.5 hover:bg-[#dfbd72]" href="#books">
+              <BookSymbol /> বই দেখুন
             </a>
-            <a className="inline-flex min-h-[47px] items-center justify-center gap-[9px] rounded-sm border border-green/25 px-4 text-[13px] font-semibold text-green transition hover:-translate-y-0.5 hover:border-green hover:bg-[#f4f0e7]" href="#publish">
-              লেখক হিসেবে প্রকাশ করুন <BookSymbol />
+            <a className="inline-flex min-h-[49px] items-center justify-center gap-[9px] rounded-[10px] border border-[#e9d8d0]/45 px-4 text-[13px] font-semibold text-[#fffaf0] transition hover:-translate-y-0.5 hover:bg-white/10" href="#publish">
+              <BookSymbol /> পাণ্ডুলিপি পাঠান
             </a>
+          </div>
+          <div className="mt-9 grid max-w-[500px] grid-cols-3 border-t border-[#f5e8dc]/15 pt-5 max-[640px]:mt-7 max-[640px]:pt-4">
+            <div>
+              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">{formatNumber(books.length)}টি</strong>
+              <span className="text-[11px] text-[#e1d1c5]">প্রকাশিত বই</span>
+            </div>
+            <div>
+              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">{formatNumber(new Set(books.map((book) => book.author)).size)} জন</strong>
+              <span className="text-[11px] text-[#e1d1c5]">গুণী লেখক</span>
+            </div>
+            <div>
+              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">৫ পৃষ্ঠা</strong>
+              <span className="text-[11px] text-[#e1d1c5]">বইয়ের নমুনা</span>
+            </div>
           </div>
         </div>
-        <div className="hero-image animate-settle-in relative min-h-[405px] overflow-hidden rounded-[48%_48%_4px_4px/8%_8%_4px_4px] shadow-[0_18px_45px_rgba(34,47,37,.13)] after:absolute after:inset-0 after:border after:border-white/25 after:content-[''] max-[900px]:min-h-[360px] max-[640px]:min-h-[310px] max-[640px]:rounded-[46%_46%_3px_3px/8%_8%_3px_3px]">
-          <span className="absolute top-[13%] right-[12%] z-[2] rotate-[7deg] font-serif text-[17px] leading-[1.4] text-[#fff4dc] [text-shadow:0_2px_14px_rgba(0,0,0,.35)] max-[640px]:top-[12%] max-[640px]:right-[10%] max-[640px]:text-sm">পাতা ওল্টান,<br />মন খুলে যাবে</span>
-          <div className="absolute top-[34%] left-[12%] flex flex-col text-[#fffaf0] [text-shadow:0_2px_15px_rgba(0,0,0,.2)]">
-            <span className="mb-[9px] text-[11px]">বইয়ের পাতায়</span>
-            <strong className="font-serif text-4xl font-medium leading-[1.35] max-[640px]:text-[30px]">হারিয়ে যাওয়ার<br />আনন্দই আলাদা।</strong>
+        <div className="relative mx-auto h-[430px] w-full max-w-[510px] max-[1000px]:h-[390px] max-[760px]:h-[340px] max-[640px]:h-[300px]">
+          <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d6b66e]/10 max-[640px]:h-[240px] max-[640px]:w-[240px]" />
+          <div className="absolute left-[7%] top-[17%] z-[1] aspect-[.7] w-[34%] rotate-[-12deg] overflow-hidden rounded-[3px] shadow-[0_20px_40px_rgba(13,3,7,.42)] transition duration-500 hover:-translate-y-2 max-[640px]:left-[5%]">
+            <img className="h-full w-full object-cover" src={withBasePath(books[1].cover)} alt={`${books[1].title} বইয়ের প্রচ্ছদ`} />
           </div>
-          <span className="absolute bottom-5 left-[10%] text-[11px] text-[#fffaf0]">আমাদের ছোট্ট জগৎ&nbsp; · &nbsp;ঢাকা</span>
-          <span className="animate-stamp-in absolute right-6 bottom-[22px] grid size-[65px] rotate-[12deg] place-content-center rounded-full border border-white/80 text-center text-[10px] leading-[1.7] text-white">ধীরে<br />পড়ুন</span>
+          <div className="absolute right-[7%] top-[15%] z-[2] aspect-[.7] w-[34%] rotate-[11deg] overflow-hidden rounded-[3px] shadow-[0_20px_40px_rgba(13,3,7,.42)] transition duration-500 hover:-translate-y-2 max-[640px]:right-[5%]">
+            <img className="h-full w-full object-cover" src={withBasePath(books[0].cover)} alt={`${books[0].title} বইয়ের প্রচ্ছদ`} />
+          </div>
+          <div className="absolute left-1/2 top-[11%] z-[3] aspect-[.7] w-[37%] -translate-x-1/2 rotate-[-2deg] overflow-hidden rounded-[3px] shadow-[0_24px_48px_rgba(13,3,7,.5)] transition duration-500 hover:-translate-y-2 max-[640px]:top-[10%] max-[640px]:w-[39%]">
+            <img className="h-full w-full object-cover" src={withBasePath(books[2].cover)} alt={`${books[2].title} বইয়ের প্রচ্ছদ`} />
+          </div>
+          <span className="absolute right-[2%] bottom-[10%] rotate-[8deg] font-serif text-[13px] text-[#e4c981] max-[640px]:right-[0] max-[640px]:bottom-[7%] max-[640px]:text-[11px]">পাতা ওল্টান, গল্প খুঁজে নিন</span>
         </div>
       </section>
 
       <section className="flex min-h-[82px] items-center justify-around border-y border-line bg-[#f6f3ec] px-[10%] py-5 max-[640px]:min-h-0 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-5 max-[640px]:px-[5%]" aria-label="আমাদের অঙ্গীকার">
-        <div className="flex items-center gap-2.5 text-xs text-[#566357] max-[640px]:gap-1.5"><span className="text-[17px] text-orange"><BookSymbol /></span><span>লেখকের পাণ্ডুলিপি</span></div>
-        <div className="flex items-center gap-2.5 text-xs text-[#566357] max-[640px]:gap-1.5"><span className="text-[17px] text-orange">↗</span><span>প্রকাশনা ও বইয়ের অর্ডার</span></div>
-        <div className="flex items-center gap-2.5 text-xs text-[#566357] max-[640px]:hidden"><span className="text-[17px] text-orange">♡</span><span>লেখক ও পাঠকের জন্য</span></div>
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange"><BookSymbol /></span><span>লেখকের পাণ্ডুলিপি</span></div>
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange">↗</span><span>প্রকাশনা ও বইয়ের অর্ডার</span></div>
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:hidden"><span className="text-[17px] text-orange">♡</span><span>লেখক ও পাঠকের জন্য</span></div>
       </section>
 
       <section className="bg-[#f3f0e8] px-[9.5%] py-[88px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:py-[62px]" id="publish">
         <div className="mx-auto grid max-w-[1180px] grid-cols-[.9fr_1.1fr] items-center gap-[8%] max-[900px]:gap-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-8">
           <div>
-            <span className="text-[11px] font-bold text-[#a45b40]">লেখকদের জন্য · বই প্রকাশের প্রস্তাব</span>
-            <h2 className="mt-3 mb-4 font-serif text-[clamp(36px,3.8vw,52px)] font-medium leading-[1.4] max-[640px]:text-[38px]">আপনার লেখা<br />বই হয়ে <em className="text-orange not-italic">উঠুক।</em></h2>
-            <p className="mb-7 max-w-[460px] text-[13px] leading-[1.9] text-[#6e7469]">
-              নতুন বা অভিজ্ঞ—সব লেখকই তাঁদের বই প্রকাশের প্রস্তাব পাঠাতে পারেন।
-              বইয়ের প্রাথমিক তথ্য দিন; পাণ্ডুলিপি প্রস্তুত থাকলে WhatsApp-এ
-              মেসেজ পাঠানোর পর ফাইল হিসেবে যুক্ত করুন।
+            <span className="text-[11px] font-bold text-[#8f2638]">আমাদের সম্পর্কে</span>
+            <h2 className="mt-3 mb-4 font-serif text-[clamp(35px,3.4vw,47px)] font-medium leading-[1.4] max-[640px]:text-[37px]">শুধু বই ছাপা নয়,<br />মননশীল পাঠক তৈরির<br /><em className="text-orange not-italic">নিরন্তর প্রয়াস।</em></h2>
+            <p className="mb-5 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
+              অন্ত্যমিল প্রকাশনী বাংলা সাহিত্যের বৈচিত্র্য ও সৃজনশীল লেখাকে
+              পাঠকের কাছে পৌঁছে দিতে কাজ করে। আমরা বিশ্বাস করি, একটি ভালো
+              বই ভাবনার জগৎকে প্রসারিত করে এবং সমাজের একাকিত্ব দূর করতে সাহায্য করে।
             </p>
-            <div className="mb-7 grid gap-3">
-              <div className="flex items-start gap-3 rounded-lg border border-[#e4ddcf] bg-[#fcfaf5] p-4">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f2e4d8] font-serif text-sm text-[#a45b40]">১</span>
-                <span><strong className="block text-[13px]">বইয়ের প্রস্তাব পাঠান</strong><span className="mt-1 block text-[11px] leading-[1.7] text-muted">লেখক, বই ও পাণ্ডুলিপির অবস্থা সম্পর্কে জানান।</span></span>
+            <p className="mb-7 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
+              প্রবন্ধ, অনুবাদ, কবিতা, গল্প—বিভিন্ন ধরনের লেখা নিয়ে আমরা
+              মননশীল পাঠকের জন্য বই প্রকাশের চেষ্টা করি।
+            </p>
+            <div className="grid grid-cols-3 gap-3 max-[520px]:gap-2">
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">{formatNumber(books.length)}টি</strong>
+                <span className="text-[10px] text-muted">প্রকাশিত বই</span>
               </div>
-              <div className="flex items-start gap-3 rounded-lg border border-[#e4ddcf] bg-[#fcfaf5] p-4">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f2e4d8] font-serif text-sm text-[#a45b40]">২</span>
-                <span><strong className="block text-[13px]">প্রকাশনা টিমের সঙ্গে কথা বলুন</strong><span className="mt-1 block text-[11px] leading-[1.7] text-muted">পাণ্ডুলিপি ও প্রকাশনার সম্ভাব্য ধাপ নিয়ে আলোচনা করুন।</span></span>
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">{formatNumber(new Set(books.map((book) => book.author)).size)} জন</strong>
+                <span className="text-[10px] text-muted">গুণী লেখক</span>
               </div>
-              <div className="flex items-start gap-3 rounded-lg border border-[#e4ddcf] bg-[#fcfaf5] p-4">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#f2e4d8] font-serif text-sm text-[#a45b40]">৩</span>
-                <span><strong className="block text-[13px]">পরবর্তী পরিকল্পনা ঠিক করুন</strong><span className="mt-1 block text-[11px] leading-[1.7] text-muted">প্রস্তাব পর্যালোচনার পর বিস্তারিত ও শর্তাবলি নিয়ে কথা হবে।</span></span>
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">৫ পৃষ্ঠা</strong>
+                <span className="text-[10px] text-muted">নমুনা পাঠ</span>
               </div>
             </div>
-            <p className="mb-0 text-[11px] leading-[1.8] text-muted">প্রস্তাব পাঠালেই প্রকাশনা নিশ্চিত হয় না; পাণ্ডুলিপি পর্যালোচনা করে পরবর্তী সিদ্ধান্ত জানানো হবে।</p>
           </div>
 
-          <form className="rounded-xl border border-line bg-[#fcfaf5] p-7 shadow-[0_14px_40px_rgba(55,53,38,.07)] max-[640px]:p-5" onSubmit={submitPublishingProposal}>
+          <form className="rounded-[18px] border border-[#d9b866]/25 bg-[#3b1018] p-7 text-[#fffaf0] shadow-[0_14px_40px_rgba(55,16,24,.2)] max-[640px]:p-5" onSubmit={submitPublishingProposal}>
             <div className="mb-5">
-              <span className="text-[10px] font-bold text-[#a45b40]">প্রাথমিক তথ্য</span>
-              <h3 className="mt-1 mb-0 font-serif text-[25px] font-medium">বই প্রকাশের প্রস্তাব</h3>
+              <span className="text-[10px] font-bold text-[#d9b866]">প্রাথমিক তথ্য</span>
+              <h3 className="mt-1 mb-2 font-serif text-[27px] font-semibold text-[#d9b866]">পাণ্ডুলিপি পাঠান</h3>
+              <p className="mb-0 text-[11px] leading-[1.7] text-[#e2d1c5]">
+                আপনার লেখা বই হিসেবে প্রকাশ করতে চান? নিচের তথ্যগুলো দিন,
+                প্রস্তাবটি আমরা পর্যালোচনা করে যোগাযোগ করব।
+              </p>
             </div>
             <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#566357]">
+              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
                 লেখকের নাম
-                <input className="min-h-11 w-full rounded-md border border-line bg-white px-3 text-[13px] font-normal text-ink outline-none transition focus:border-green" name="authorName" autoComplete="name" required />
+                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="authorName" autoComplete="name" placeholder="আপনার পূর্ণ নাম" required />
               </label>
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#566357]">
-                যোগাযোগ নম্বর
-                <input className="min-h-11 w-full rounded-md border border-line bg-white px-3 text-[13px] font-normal text-ink outline-none transition focus:border-green" name="phone" type="tel" autoComplete="tel" required />
+              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
+                ইমেইল ঠিকানা
+                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="email" type="email" autoComplete="email" placeholder="example@email.com" required />
               </label>
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#566357]">
-                বইয়ের নাম
-                <input className="min-h-11 w-full rounded-md border border-line bg-white px-3 text-[13px] font-normal text-ink outline-none transition focus:border-green" name="bookTitle" required />
-              </label>
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#566357]">
+              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
                 আপনার বইয়ের ধরন
-                <select className="min-h-11 w-full rounded-md border border-line bg-white px-3 text-[13px] font-normal text-ink outline-none transition focus:border-green" name="category" defaultValue="" required>
+                <select className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition focus:border-[#d9b866]" name="category" defaultValue="" required>
                   <option value="" disabled>ধরন বেছে নিন</option>
                   <option>উপন্যাস</option>
                   <option>গল্প</option>
@@ -287,24 +336,18 @@ export default function Home() {
                   <option>অন্যান্য</option>
                 </select>
               </label>
-              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#566357] max-[520px]:col-span-1">
-                পাণ্ডুলিপির অবস্থা
-                <select className="min-h-11 w-full rounded-md border border-line bg-white px-3 text-[13px] font-normal text-ink outline-none transition focus:border-green" name="manuscriptStatus" defaultValue="" required>
-                  <option value="" disabled>অবস্থা বেছে নিন</option>
-                  <option>পাণ্ডুলিপি সম্পূর্ণ</option>
-                  <option>লেখা চলছে</option>
-                  <option>প্রকাশনার জন্য প্রস্তুত</option>
-                </select>
-              </label>
-              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#566357] max-[520px]:col-span-1">
-                বইটি সম্পর্কে দু-একটি কথা <span className="font-normal text-muted">(ঐচ্ছিক)</span>
-                <textarea className="min-h-[92px] w-full resize-y rounded-md border border-line bg-white px-3 py-2.5 text-[13px] font-normal leading-[1.7] text-ink outline-none transition focus:border-green" name="summary" maxLength={700} placeholder="বইটির বিষয় বা পাঠক সম্পর্কে সংক্ষেপে লিখুন" />
+              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
+                পাণ্ডুলিপির সংক্ষিপ্ত বিবরণ
+                <textarea className="min-h-[112px] w-full resize-y rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 py-2.5 text-[13px] font-normal leading-[1.7] text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="summary" maxLength={700} placeholder="বইটির মূল বিষয়বস্তু ও পাঠক সম্পর্কে লিখুন" required />
               </label>
             </div>
-            <button className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-green px-5 text-[13px] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#243c30]" type="submit">
-              <WhatsAppIcon /> WhatsApp-এ প্রকাশনার প্রস্তাব পাঠান <span aria-hidden="true">↗</span>
+            <button className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-[#cda653] px-5 text-[13px] font-bold text-[#351018] transition hover:-translate-y-0.5 hover:bg-[#dfbd72]" type="submit">
+              <EmailIcon /> পাণ্ডুলিপি জমা দিন <span aria-hidden="true">↗</span>
             </button>
-            <p className="mt-3 mb-0 text-center text-[10px] leading-[1.7] text-muted">এই ফর্মে পাণ্ডুলিপি আপলোড হয় না। WhatsApp খুললে ফাইলটি আলাদাভাবে পাঠাতে পারবেন।</p>
+            <p className="mt-3 mb-0 text-center text-[10px] leading-[1.7] text-[#e2d1c5]">সাবমিট করলে আপনার ইমেইল অ্যাপে খসড়া খুলবে। ফাইলটি সংযুক্ত করে Send করুন।</p>
+            <a className="mt-2 inline-flex w-full items-center justify-center gap-1.5 text-[11px] text-[#e5c779] transition hover:text-white" href={`mailto:${publishingEmail}`}>
+              <EmailIcon size={14} /> {publishingEmail}
+            </a>
           </form>
         </div>
       </section>
@@ -312,7 +355,7 @@ export default function Home() {
       <section className="px-[9.5%] pt-[92px] pb-[104px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:pt-[66px] max-[640px]:pb-[72px]" id="books">
         <div className="mb-[34px] flex items-end justify-between max-[640px]:mb-6 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3">
           <div>
-            <span className="text-[11px] font-bold text-[#a45b40]">আমাদের বইয়ের সংগ্রহ</span>
+            <span className="text-[11px] font-bold text-[#8f2638]">আমাদের বইয়ের সংগ্রহ</span>
             <h2 className="mt-3 font-serif text-[clamp(35px,3.4vw,47px)] font-medium leading-[1.35] max-[640px]:text-[37px]">খুঁজে নিন <em className="text-orange not-italic">আপনার গল্প।</em></h2>
           </div>
           <p className="mb-1 mr-[1%] text-[13px] leading-[1.8] text-muted max-[640px]:[&_br]:hidden">ভালো গল্প ঠিক খুঁজে নেয় তার পাঠককে।<br />এবার খুঁজে নিই আপনার গল্প।</p>
@@ -322,7 +365,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-2 max-[640px]:gap-1.5" role="group" aria-label="বইয়ের ধরন বেছে নিন">
             {categories.map((category) => (
               <button
-                className={`rounded-full border px-[14px] py-[9px] text-xs transition-all hover:border-green hover:bg-green hover:text-white max-[640px]:px-[11px] max-[640px]:py-2 max-[640px]:text-[9px] ${activeCategory === category ? "border-green bg-green text-white" : "border-line bg-transparent text-[#657067]"}`}
+                className={`rounded-full border px-[14px] py-[9px] text-xs transition-all hover:border-green hover:bg-green hover:text-white max-[640px]:px-[11px] max-[640px]:py-2 max-[640px]:text-[9px] ${activeCategory === category ? "border-green bg-green text-white" : "border-line bg-transparent text-[#6b5d59]"}`}
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
@@ -331,7 +374,7 @@ export default function Home() {
               </button>
             ))}
           </div>
-          <label className="flex h-[37px] w-[224px] items-center gap-2 border border-line px-2.5 text-[#829083] focus-within:border-green max-[640px]:h-10 max-[640px]:w-full">
+          <label className="flex h-[37px] w-[224px] items-center gap-2 border border-line px-2.5 text-[#8c7d78] focus-within:border-green max-[640px]:h-10 max-[640px]:w-full">
             <SearchIcon />
             <input
               className="w-full border-0 bg-transparent p-0 text-xs text-ink outline-none placeholder:text-[#93958c]"
@@ -352,7 +395,7 @@ export default function Home() {
                   <Link className="block" href={`/read/${book.id}`} aria-label={`${book.title} নমুনা পড়ুন`}>
                     <BookCover book={book} />
                   </Link>
-                  <span className="absolute top-[21px] left-2 rounded-full bg-[#d94a42] px-2 py-1.5 text-[10px] font-semibold text-white shadow-sm max-[640px]:top-4 max-[640px]:left-[5px] max-[640px]:px-1.5 max-[640px]:py-[5px] max-[640px]:text-[9px]">{getDiscountPercent(book.price, book.oldPrice)}% ছাড়</span>
+                  <span className="absolute top-[21px] left-2 rounded-full bg-[#9f2d3d] px-2 py-1.5 text-[10px] font-semibold text-white shadow-sm max-[640px]:top-4 max-[640px]:left-[5px] max-[640px]:px-1.5 max-[640px]:py-[5px] max-[640px]:text-[9px]">{getDiscountPercent(book.price, book.oldPrice)}% ছাড়</span>
                   <button
                     className="absolute right-2 bottom-2 grid size-[31px] place-items-center rounded-full bg-paper text-xl text-green shadow-md transition hover:rotate-90 hover:bg-green hover:text-white max-[640px]:right-1.5 max-[640px]:bottom-1.5 max-[640px]:size-7"
                     type="button"
@@ -363,10 +406,10 @@ export default function Home() {
                   </button>
                 </div>
                 <div className="pt-[13px]">
-                  <span className="text-[10px] font-semibold text-[#a3684d]">{book.category}</span>
+                  <span className="text-[10px] font-semibold text-[#8f2638]">{book.category}</span>
                   <h3 className="mt-1.5 mb-1 font-serif text-[15px] font-semibold leading-[1.5] max-[640px]:text-sm"><Link className="hover:text-orange" href={`/read/${book.id}`}>{book.title}</Link></h3>
                   <p className="mb-[11px] min-h-[15px] text-[11px] text-muted max-[640px]:min-h-[26px] max-[640px]:text-[10px] max-[640px]:leading-[1.4]">লেখক: {book.author}</p>
-                  <Link className="mb-[11px] mt-[-4px] inline-flex items-center gap-[5px] text-[11px] text-[#647261] hover:text-orange max-[640px]:mt-[-5px] max-[640px]:text-[10px]" href={`/read/${book.id}`}>৫ পৃষ্ঠা নমুনা পড়ুন <span className="text-orange" aria-hidden="true">↗</span></Link>
+                  <Link className="mb-[11px] mt-[-4px] inline-flex items-center gap-[5px] text-[11px] text-[#735b50] hover:text-orange max-[640px]:mt-[-5px] max-[640px]:text-[10px]" href={`/read/${book.id}`}>৫ পৃষ্ঠা নমুনা পড়ুন <span className="text-orange" aria-hidden="true">↗</span></Link>
                   <div className="flex items-center justify-between max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-2">
                     <div className="flex items-center gap-[7px]">
                       <strong className="text-[13px]">{formatPrice(book.price)}</strong>
@@ -402,16 +445,16 @@ export default function Home() {
           <span className="absolute top-[17px] right-[18px] grid size-[42px] place-items-center rounded-full border border-white/75 font-serif text-[22px] text-white">অ</span>
         </div>
         <div>
-          <span className="text-[11px] font-bold text-[#a45b40]">প্রকাশক ও পাঠকের পাশে</span>
+          <span className="text-[11px] font-bold text-[#8f2638]">প্রকাশক ও পাঠকের পাশে</span>
           <h2 className="mt-3 mb-[17px] font-serif text-[clamp(34px,3.1vw,43px)] font-medium leading-[1.35] max-[640px]:text-[38px]">লেখার যত্ন,<br /><em className="text-orange not-italic">পাঠকের ভালোবাসা।</em></h2>
-          <p className="mb-5 max-w-[430px] text-[13px] leading-[1.9] text-[#6e7469]">
+          <p className="mb-5 max-w-[430px] text-[13px] leading-[1.9] text-[#716662]">
             অন্ত্যমিল প্রকাশনী (Ontymil; Ontomil ও Ontymel বানানেও খুঁজুন)
             বাংলাদেশের বাংলা বই প্রকাশনী। এখানে পছন্দের বাংলা বই কিনুন, আর
             লেখক হিসেবে বই প্রকাশনার জন্য পাণ্ডুলিপি জমা দেওয়ার প্রস্তাব দিন।
           </p>
           <div className="flex flex-wrap gap-5">
-            <a className="border-b border-[#6d7f6f] pb-1 text-xs font-semibold" href="#publish">প্রকাশনার প্রস্তাব দিন <span className="pl-2 text-orange" aria-hidden="true">↗</span></a>
-            <a className="border-b border-[#6d7f6f] pb-1 text-xs font-semibold" href="#books">বইয়ের সংগ্রহ দেখুন <span className="pl-2 text-orange" aria-hidden="true">↗</span></a>
+            <a className="border-b border-[#866761] pb-1 text-xs font-semibold" href="#publish">প্রকাশনার প্রস্তাব দিন <span className="pl-2 text-orange" aria-hidden="true">↗</span></a>
+            <a className="border-b border-[#866761] pb-1 text-xs font-semibold" href="#books">বইয়ের সংগ্রহ দেখুন <span className="pl-2 text-orange" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -433,35 +476,40 @@ export default function Home() {
         <span className="pointer-events-none absolute right-[4%] bottom-[-90px] text-[280px] leading-none text-white/[.07] max-[640px]:right-[-30px] max-[640px]:bottom-[-85px] max-[640px]:text-[210px]"><BookSymbol /></span>
       </section>
 
-      <footer className="border-t border-line bg-[#f6f3ec]">
+      <footer className="border-t border-white/10 bg-[#351018] text-[#f3e7dd]">
         <div className="mx-auto grid max-w-[1180px] grid-cols-[1.2fr_.8fr_auto] items-center gap-10 px-[7.2%] py-9 max-[900px]:gap-6 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
           <div className="flex items-center gap-3 max-[760px]:col-span-2">
-            <a className="inline-flex shrink-0 items-center gap-2.5" href="#" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
-              <img className="h-[58px] w-[53px] object-contain mix-blend-multiply" src={withBasePath("/ontomil-logo.png")} alt="" width="53" height="58" />
-              <span className="flex flex-col leading-none"><strong className="font-serif text-xl font-semibold">অন্ত্যমিল</strong><small className="mt-[5px] text-[10px]">প্রকাশনী</small></span>
+            <a className="inline-flex shrink-0 items-center" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
+              <span className="grid h-[52px] w-[65px] place-items-center overflow-hidden rounded-[7px] bg-[#fffaf0] p-1">
+                <img className="h-full w-full object-contain" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
+              </span>
             </a>
-            <p className="mb-0 max-w-[175px] border-l border-[#ded7ca] pl-3 text-[11px] leading-[1.7] text-[#77766d] max-[640px]:max-w-[150px] max-[640px]:text-[10px]">বইয়ের পাতায় খুঁজে নিন আপনার পরের গল্প।</p>
+            <p className="mb-0 max-w-[175px] border-l border-white/20 pl-3 text-[11px] leading-[1.7] text-[#d7c6ba] max-[640px]:max-w-[150px] max-[640px]:text-[10px]">বইয়ের পাতায় খুঁজে নিন আপনার পরের গল্প।</p>
           </div>
-          <nav className="flex flex-col items-start gap-2.5 text-sm font-normal text-[#626c61] max-[760px]:col-start-1 max-[760px]:row-start-2" aria-label="ফুটার নেভিগেশন">
+          <nav className="flex flex-col items-start gap-2.5 text-sm font-normal text-[#f3e7dd] max-[760px]:col-start-1 max-[760px]:row-start-2" aria-label="ফুটার নেভিগেশন">
             <a className="transition-colors hover:text-orange" href="#books">বইয়ের সংগ্রহ</a>
             <a className="transition-colors hover:text-orange" href="#publish">লেখকদের জন্য</a>
             <a className="transition-colors hover:text-orange" href="#about">আমাদের কথা</a>
             <a className="transition-colors hover:text-orange" href="#visit">যোগাযোগ</a>
           </nav>
           <div className="flex flex-col items-start gap-2 max-[760px]:col-start-2 max-[760px]:row-start-2 max-[760px]:justify-self-end">
-            <span className="text-[10px] text-[#858579]">Developed with care by</span>
+            <span className="text-[11px] font-semibold text-[#d9b866]">ইমেইল</span>
+            <a className="inline-flex items-center gap-1.5 break-all text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866] max-[640px]:text-[9px]" href={`mailto:${publishingEmail}`}>
+              <EmailIcon /> {publishingEmail}
+            </a>
+            <span className="mt-2 text-[10px] text-[#d7c6ba]">Developed with care by</span>
             <a
-              className="group flex min-h-12 min-w-[158px] items-center justify-between gap-2 rounded-lg border border-line bg-[#fffdf8] px-3 py-1.5 text-[#77766d] shadow-[0_3px_10px_rgba(55,53,38,.045)] transition hover:-translate-y-0.5 hover:border-[#c9b8a4] hover:shadow-[0_7px_17px_rgba(55,53,38,.1)] max-[640px]:min-w-[142px] max-[640px]:px-2.5"
+              className="group flex min-h-12 min-w-[158px] items-center justify-between gap-2 rounded-lg border border-white/15 bg-[#fffdf8] px-3 py-1.5 text-[#77766d] shadow-[0_3px_10px_rgba(55,53,38,.045)] transition hover:-translate-y-0.5 hover:border-[#c9b8a4] hover:shadow-[0_7px_17px_rgba(55,53,38,.1)] max-[640px]:min-w-[142px] max-[640px]:px-2.5"
               href="https://codervive.com"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="CoderVive-এর ওয়েবসাইট নতুন ট্যাবে খুলুন"
             >
               <img className="h-9 w-[116px] object-contain max-[640px]:h-[33px] max-[640px]:w-[106px]" src={withBasePath("/codervive-logo.svg")} alt="CoderVive" width="116" height="36" />
-              <span className="text-sm text-[#8d907f] transition group-hover:translate-x-0.5 group-hover:text-orange" aria-hidden="true">↗</span>
+              <span className="text-sm text-[#8d7a73] transition group-hover:translate-x-0.5 group-hover:text-orange" aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="col-span-3 flex items-center justify-between border-t border-[#e5ded2] pt-4 text-[10px] text-[#858579] max-[760px]:col-span-2 max-[760px]:row-start-3 max-[640px]:text-[9px]">
+          <div className="col-span-3 flex items-center justify-between border-t border-white/15 pt-4 text-[10px] text-[#d7c6ba] max-[760px]:col-span-2 max-[760px]:row-start-3 max-[640px]:text-[9px]">
             <span>বইয়ের প্রতি ভালোবাসায় তৈরি। © {formatNumber(new Date().getFullYear())}</span>
             <a className="transition-colors hover:text-orange" href="#">উপরে ফিরুন ↑</a>
           </div>
@@ -469,7 +517,7 @@ export default function Home() {
       </footer>
 
       <button
-        className="animate-float-soft fixed right-[23px] bottom-[22px] z-[5] grid size-[47px] place-items-center rounded-full border-0 bg-[#258b5b] text-white shadow-[0_5px_18px_rgba(29,57,38,.24)] transition hover:-translate-y-[3px] max-[640px]:right-[15px] max-[640px]:bottom-[15px] max-[640px]:size-11"
+        className="animate-float-soft fixed right-[23px] bottom-[22px] z-[5] grid size-[47px] place-items-center rounded-full border-0 bg-[#45121b] text-[#d9b866] shadow-[0_5px_18px_rgba(55,17,25,.3)] transition hover:-translate-y-[3px] hover:bg-[#5a1b27] max-[640px]:right-[15px] max-[640px]:bottom-[15px] max-[640px]:size-11"
         type="button"
         onClick={() => orderOnWhatsApp("আসসালামু আলাইকুম অন্ত্যমিল প্রকাশনী, আপনাদের বই সম্পর্কে আরও জানতে চাই।")}
         aria-label="হোয়াটসঅ্যাপে অন্ত্যমিল প্রকাশনীর সঙ্গে কথা বলুন"
@@ -478,12 +526,12 @@ export default function Home() {
       </button>
 
       {cartOpen && (
-        <div className="animate-fade-in fixed inset-0 z-10 flex justify-end bg-[rgba(22,31,25,.45)]" onMouseDown={(event) => {
+        <div className="animate-fade-in fixed inset-0 z-10 flex justify-end bg-[rgba(34,8,13,.55)]" onMouseDown={(event) => {
           if (event.target === event.currentTarget) setCartOpen(false);
         }}>
           <aside className="animate-slide-in flex h-full w-[min(460px,100%)] flex-col bg-paper p-[30px] shadow-[-10px_0_35px_rgba(0,0,0,.1)] max-[640px]:px-5 max-[640px]:py-[23px]" role="dialog" aria-modal="true" aria-labelledby="cart-title">
             <div className="flex items-start justify-between border-b border-line pb-[22px]">
-              <div><span className="text-[11px] font-bold text-[#a45b40]">আপনার পছন্দের বই</span><h2 id="cart-title" className="mt-[7px] font-serif text-[29px] font-medium">আপনার ব্যাগ <span className="font-sans text-[15px] text-[#87877c]">({formatNumber(cartCount)})</span></h2></div>
+              <div><span className="text-[11px] font-bold text-[#8f2638]">আপনার পছন্দের বই</span><h2 id="cart-title" className="mt-[7px] font-serif text-[29px] font-medium">আপনার ব্যাগ <span className="font-sans text-[15px] text-[#87877c]">({formatNumber(cartCount)})</span></h2></div>
               <button className="grid size-9 place-items-center rounded-full border border-line bg-transparent text-[23px]" type="button" onClick={() => setCartOpen(false)} aria-label="ব্যাগ বন্ধ করুন">×</button>
             </div>
             {cartItems.length ? (
@@ -507,7 +555,7 @@ export default function Home() {
                 <div className="border-t border-line pt-[18px]">
                   <div className="flex justify-between text-[15px]"><span>সর্বমোট</span><strong>{formatPrice(cartTotal)}</strong></div>
                   <p className="mt-[9px] mb-[17px] text-xs text-muted">ডেলিভারির তথ্য হোয়াটসঅ্যাপে নিশ্চিত করা যাবে।</p>
-                  <button className="inline-flex min-h-[47px] w-full items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:bg-[#243c30]" type="button" onClick={orderCart}>
+                  <button className="inline-flex min-h-[47px] w-full items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:bg-[#5a1b27]" type="button" onClick={orderCart}>
                     <WhatsAppIcon /> হোয়াটসঅ্যাপে অর্ডার করুন <span aria-hidden="true">↗</span>
                   </button>
                 </div>

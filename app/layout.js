@@ -23,7 +23,7 @@ const structuredData = {
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteOrigin}${withBasePath("/ontomil-logo.png")}`,
+        url: `${siteOrigin}${withBasePath("/ontomil-logo.svg")}`,
       },
       description,
       areaServed: {
@@ -84,9 +84,9 @@ export const metadata = {
   icons: {
     icon: [
       {
-        url: withBasePath("/icon.png"),
-        type: "image/png",
-        sizes: "512x512",
+        url: withBasePath("/ontomil-logo.svg"),
+        type: "image/svg+xml",
+        sizes: "any",
       },
     ],
     apple: [
