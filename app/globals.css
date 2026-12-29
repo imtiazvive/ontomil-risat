@@ -18,6 +18,7 @@
   --animate-paper-text: paper-text-arrive .45s .08s both;
   --animate-fade-in: fade-in .2s ease;
   --animate-slide-in: slide-in .25s ease;
+  --animate-drawer-in: drawer-in .25s ease-out both;
 
   @keyframes settle-in {
     from { opacity: 0; transform: translateY(17px); }
@@ -50,6 +51,10 @@
   @keyframes slide-in {
     from { transform: translateX(25px); opacity: .7; }
     to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
   }
 }
 

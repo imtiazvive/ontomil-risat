@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import authors from "../../lib/authors";
 import books from "../../lib/books";
@@ -69,6 +69,24 @@ function FeaturedBook({ book }) {
   );
 }
 
+function AuthorSearch({ query, onQueryChange, label = "লেখক বা বই খুঁজুন" }) {
+  return (
+    <label className="flex h-11 w-full items-center gap-2 rounded-full border border-[#d2c9bf] bg-[#f5f1eb] px-4 text-[#82766d] shadow-sm">
+      <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" />
+      </svg>
+      <input
+        className="w-full border-0 bg-transparent text-[12px] text-[#351018] outline-none placeholder:text-[#92867e]"
+        type="search"
+        placeholder="লেখক বা বই খুঁজুন..."
+        aria-label={label}
+        value={query}
+        onChange={(event) => onQueryChange(event.target.value)}
+      />
+    </label>
+  );
+}
+
 function AuthorCard({ author, index }) {
   return (
     <article className="flex h-full flex-col rounded-[18px] border border-white bg-[#e7e1d9] p-5 shadow-[0_4px_18px_rgba(55,17,25,.035)] transition duration-300 hover:-translate-y-1 hover:border-[#d5c6b5] hover:shadow-[0_12px_28px_rgba(55,17,25,.09)]">
@@ -116,6 +134,23 @@ function AuthorCard({ author, index }) {
 export default function AuthorsDirectory() {
   const [query, setQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   const visibleAuthors = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();
     if (!normalizedQuery) return authors;
@@ -159,18 +194,44 @@ export default function AuthorsDirectory() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              {menuOpen ? <path d="m6 6 12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           </button>
         </div>
         {menuOpen && (
-          <nav id="mobile-author-menu" className="flex flex-col gap-1 border-t border-[#d7d0c7] px-5 py-3 text-sm min-[761px]:hidden" aria-label="মোবাইল নেভিগেশন">
-            <Link className="rounded-md px-3 py-2 hover:bg-white/50" href="/" onClick={() => setMenuOpen(false)}>হোম</Link>
-            <Link className="rounded-md px-3 py-2 hover:bg-white/50" href="/#books" onClick={() => setMenuOpen(false)}>বইসমূহ</Link>
-            <Link className="rounded-md px-3 py-2 font-semibold text-[#8f2638] hover:bg-white/50" href="/authors/" onClick={() => setMenuOpen(false)}>লেখকবৃন্দ</Link>
-            <Link className="rounded-md px-3 py-2 hover:bg-white/50" href="/#about" onClick={() => setMenuOpen(false)}>আমাদের সম্পর্কে</Link>
-            <Link className="rounded-md px-3 py-2 hover:bg-white/50" href="/#visit" onClick={() => setMenuOpen(false)}>যোগাযোগ</Link>
-          </nav>
+          <div
+            className="fixed inset-0 z-30 bg-[rgba(21,12,10,.5)] min-[761px]:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="মোবাইল নেভিগেশন"
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setMenuOpen(false);
+            }}
+          >
+            <aside id="mobile-author-menu" className="animate-drawer-in absolute top-0 right-0 flex h-full w-[min(88vw,360px)] flex-col overflow-y-auto border-l border-[#d7d0c7] bg-[#f5f1eb] px-5 py-5 shadow-2xl">
+              <div className="mb-5 flex items-center justify-between border-b border-[#ded6cc] pb-4">
+                <span className="font-serif text-lg font-semibold text-[#351018]">মেনু</span>
+                <button
+                  className="grid size-9 place-items-center rounded-full border border-[#d2c9bf] text-[#45121b]"
+                  type="button"
+                  aria-label="মেনু বন্ধ করুন"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                    <path d="m6 6 12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              </div>
+              <AuthorSearch query={query} onQueryChange={setQuery} label="মেনুতে লেখক বা বই খুঁজুন" />
+              <nav className="mt-5 flex flex-col gap-1 text-sm" aria-label="মোবাইল নেভিগেশন">
+                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/" onClick={() => setMenuOpen(false)}>হোম</Link>
+                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#books" onClick={() => setMenuOpen(false)}>বইসমূহ</Link>
+                <Link className="rounded-lg px-3 py-3 font-semibold text-[#8f2638] hover:bg-white/70" href="/authors/" onClick={() => setMenuOpen(false)}>লেখকবৃন্দ</Link>
+                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#about" onClick={() => setMenuOpen(false)}>আমাদের সম্পর্কে</Link>
+                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#visit" onClick={() => setMenuOpen(false)}>যোগাযোগ</Link>
+              </nav>
+            </aside>
+          </div>
         )}
       </header>
 
@@ -180,19 +241,9 @@ export default function AuthorsDirectory() {
       </section>
 
       <section className="mx-auto max-w-[1240px] px-7 pb-12 max-[640px]:px-4" aria-label="লেখকদের পরিচিতি">
-        <label className="mx-auto mb-6 flex h-11 max-w-[390px] items-center gap-2 rounded-full border border-[#d2c9bf] bg-[#f5f1eb] px-4 text-[#82766d] shadow-sm">
-          <svg aria-hidden="true" className="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-            <circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" />
-          </svg>
-          <input
-            className="w-full border-0 bg-transparent text-[12px] text-[#351018] outline-none placeholder:text-[#92867e]"
-            type="search"
-            placeholder="লেখক বা বই খুঁজুন..."
-            aria-label="লেখক বা বই খুঁজুন"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </label>
+        <div className="mx-auto mb-6 max-w-[390px] max-[600px]:max-w-none">
+          <AuthorSearch query={query} onQueryChange={setQuery} />
+        </div>
 
         {visibleAuthors.length > 0 ? (
           <div className="grid grid-cols-3 items-stretch gap-4 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
