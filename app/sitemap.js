@@ -10,6 +10,11 @@ export default function sitemap() {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${siteUrl}authors/`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...books.map((book) => ({
       url: `${siteUrl}read/${book.id}/`,
       changeFrequency: "monthly",

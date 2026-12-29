@@ -182,15 +182,19 @@ export default function Home() {
   return (
     <main className="min-h-screen">
       <header id="top" className="sticky top-0 z-10 flex h-[78px] items-center justify-between border-b border-white/10 bg-[#401018]/95 px-[7.2%] text-[#fffaf0] backdrop-blur-xl max-[1000px]:px-[5%] max-[640px]:h-[68px] max-[640px]:px-[4%]">
-        <a className="group inline-flex shrink-0 items-center" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
+        <a className="group inline-flex shrink-0 items-center gap-3" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
           <span className="grid h-[56px] w-[70px] place-items-center overflow-hidden rounded-[8px] bg-[#fffaf0] p-1 shadow-[0_3px_9px_rgba(55,17,25,.2)] transition group-hover:-translate-y-0.5 max-[640px]:h-[48px] max-[640px]:w-[60px]">
             <img className="h-full w-full object-contain" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
+          </span>
+          <span className="leading-tight">
+            <span className="block font-serif text-[15px] font-semibold max-[640px]:text-[13px]">অন্ত্যমিল প্রকাশনী</span>
+            <span className="mt-1 block text-[8px] font-semibold tracking-[.15em] text-[#d9b866] max-[640px]:text-[7px]">ONTY MIL PROKASHONI</span>
           </span>
         </a>
         <nav className="flex gap-[27px] text-[13px] font-medium text-[#f3e7dd] max-[1050px]:gap-4 max-[760px]:hidden" aria-label="প্রধান নেভিগেশন">
           <a className="transition-colors hover:text-[#d9b866]" href="#top">হোম</a>
           <a className="transition-colors hover:text-[#d9b866]" href="#books">বইসমূহ</a>
-          <a className="transition-colors hover:text-[#d9b866]" href="#publish">লেখকবৃন্দ</a>
+          <a className="transition-colors hover:text-[#d9b866]" href="/authors/">লেখকবৃন্দ</a>
           <a className="transition-colors hover:text-[#d9b866]" href="#about">আমাদের সম্পর্কে</a>
           <a className="transition-colors hover:text-[#d9b866]" href="#visit">যোগাযোগ</a>
         </nav>
@@ -460,7 +464,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-white/10 bg-[#351018] text-[#f3e7dd]">
-        <div className="mx-auto grid w-full grid-cols-[1.2fr_.8fr_1fr] items-center gap-10 px-[7.2%] py-9 max-[1000px]:gap-6 max-[1000px]:px-[5%] max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
+        <div className="mx-auto grid w-full grid-cols-[1fr_.8fr_1.2fr_.9fr] items-start gap-8 px-[7.2%] py-9 max-[1000px]:gap-5 max-[1000px]:px-[5%] max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
           <div className="flex items-center gap-3 max-[760px]:col-span-2">
             <a className="inline-flex shrink-0 items-center" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
               <span className="grid h-[52px] w-[65px] place-items-center overflow-hidden rounded-[7px] bg-[#fffaf0] p-1">
@@ -473,6 +477,7 @@ export default function Home() {
             <span className="mb-1 text-[11px] font-semibold text-[#d9b866]">দ্রুত লিংক</span>
             <a className="transition-colors hover:text-orange" href="#top">হোম</a>
             <a className="transition-colors hover:text-orange" href="#books">বইয়ের সংগ্রহ</a>
+            <a className="transition-colors hover:text-orange" href="/authors/">লেখকবৃন্দ</a>
             <a className="transition-colors hover:text-orange" href="#publish">পাণ্ডুলিপি পাঠান</a>
             <a className="transition-colors hover:text-orange" href="#about">আমাদের কথা</a>
             <a className="transition-colors hover:text-orange" href="#visit">যোগাযোগ</a>
@@ -482,7 +487,16 @@ export default function Home() {
             <a className="inline-flex items-center gap-1.5 break-all text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866] max-[640px]:text-[9px]" href={`mailto:${publishingEmail}`}>
               <EmailIcon /> {publishingEmail}
             </a>
-            <span className="mt-2 text-[10px] text-[#d7c6ba]">Developed with care by</span>
+            <span className="mt-1 text-[11px] leading-5 text-[#d7c6ba]">ঠিকানা: চকবাজার, চট্টগ্রাম-৪২০৩</span>
+            <a className="text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866]" href="tel:+8801537364363">01537-364363</a>
+            <a className="text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866]" href="tel:+8801575854109">01575-854109</a>
+            <a className="text-[11px] text-[#f3e7dd] transition hover:text-[#d9b866]" href="tel:+8801863489113">018634-89113</a>
+          </div>
+          <div className="flex flex-col items-start gap-2 text-[11px] max-[760px]:col-start-1 max-[760px]:row-start-3">
+            <span className="mb-1 text-[11px] font-semibold text-[#d9b866]">সামাজিক যোগাযোগ</span>
+            <a className="transition-colors hover:text-orange" href="https://www.facebook.com/ontymilprokashon" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a className="transition-colors hover:text-orange" href="https://www.instagram.com/ontymil_prokashon?evlk=MXVham4xMXdscm1paA==" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <span className="mt-3 text-[10px] text-[#d7c6ba]">Developed with care by</span>
             <a
               className="group flex min-h-12 min-w-[158px] items-center justify-between gap-2 rounded-lg border border-white/15 bg-[#fffdf8] px-3 py-1.5 text-[#77766d] shadow-[0_3px_10px_rgba(55,53,38,.045)] transition hover:-translate-y-0.5 hover:border-[#c9b8a4] hover:shadow-[0_7px_17px_rgba(55,53,38,.1)] max-[640px]:min-w-[142px] max-[640px]:px-2.5"
               href="https://codervive.com"
@@ -494,7 +508,7 @@ export default function Home() {
               <span className="text-sm text-[#8d7a73] transition group-hover:translate-x-0.5 group-hover:text-orange" aria-hidden="true">↗</span>
             </a>
           </div>
-          <div className="col-span-3 flex items-center justify-between border-t border-white/15 pt-4 text-[10px] text-[#d7c6ba] max-[760px]:col-span-2 max-[760px]:row-start-3 max-[640px]:text-[9px]">
+          <div className="col-span-4 flex items-center justify-between border-t border-white/15 pt-4 text-[10px] text-[#d7c6ba] max-[760px]:col-span-2 max-[760px]:row-start-4 max-[640px]:text-[9px]">
             <span>বইয়ের প্রতি ভালোবাসায় তৈরি। © {formatNumber(new Date().getFullYear())}</span>
             <a className="transition-colors hover:text-orange" href="#">উপরে ফিরুন ↑</a>
           </div>
