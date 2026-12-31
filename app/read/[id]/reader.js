@@ -199,7 +199,7 @@ export default function BookReader({ book }) {
             onClick={() => goToPage(Math.max(1, page - 1))}
             disabled={page === 1}
           >
-            ← আগের পৃষ্ঠা
+            আগের পৃষ্ঠা
           </button>
           <div className="flex items-center gap-[7px] max-[640px]:order-first max-[640px]:w-full max-[640px]:justify-center" aria-label={`পৃষ্ঠা ${bengaliNumber(page)}; ৫টি বিনামূল্যের পৃষ্ঠা`}>
             {activePreviewPages.map((_, index) => (
@@ -271,7 +271,7 @@ export default function BookReader({ book }) {
       </section>
 
       <footer className="mx-auto mt-[23px] flex w-full items-center justify-between gap-[14px] border-t border-[#dfdacd] px-[7.2%] pt-4 max-[1000px]:px-[5%] max-[640px]:flex-col max-[640px]:items-stretch max-[640px]:px-[6%]">
-        <Link className="inline-flex min-h-10 w-fit items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-xs text-[#657067] transition hover:border-green hover:text-green" href="/#books">← বইয়ের সংগ্রহে ফিরুন</Link>
+        <Link className="inline-flex min-h-10 w-fit items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-xs text-[#657067] transition hover:border-green hover:text-green" href="/#books">বইয়ের সংগ্রহে ফিরুন</Link>
         <button className="inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-green px-4 text-xs font-semibold text-white transition hover:bg-[#5a1b27]" type="button" onClick={() => orderOnWhatsApp(book)}>
           <WhatsAppIcon /> সম্পূর্ণ বই অর্ডার করুন · {formatPrice(book.price)}
         </button>

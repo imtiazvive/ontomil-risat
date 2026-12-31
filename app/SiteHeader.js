@@ -1,7 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { withBasePath } from "../lib/site";
 
 export default function SiteHeader({ search = false }) {
+  const [query, setQuery] = useState("");
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const value = query.trim();
+    window.location.href = value ? `/?q=${encodeURIComponent(value)}#books` : "/#books";
+  }
+
   return (
     <header id="top" className="sticky top-0 z-20 flex h-[78px] items-center justify-between border-b border-white/10 bg-[#401018]/95 px-[7.2%] text-[#fffaf0] backdrop-blur-xl max-[1000px]:px-[5%] max-[640px]:h-[68px] max-[640px]:px-[4%]">
       <Link className="group inline-flex shrink-0 items-center gap-3" href="#top" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
@@ -24,13 +35,24 @@ export default function SiteHeader({ search = false }) {
 
       <div className="flex shrink-0 items-center gap-3 max-[640px]:gap-2">
         {search && (
-          <span className="flex h-[38px] w-[202px] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 text-[#d9c9bd] max-[900px]:w-[165px] max-[760px]:hidden">
+          <form
+            className="flex h-[38px] w-[202px] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 text-[#d9c9bd] max-[900px]:w-[165px] max-[760px]:hidden"
+            onSubmit={submitSearch}
+            role="search"
+          >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
               <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.7" />
               <path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
-            <span className="text-[11px]">বই বা লেখক খুঁজুন...</span>
-          </span>
+            <input
+              className="w-full min-w-0 border-0 bg-transparent p-0 text-[11px] text-white outline-none placeholder:text-[#d0bfb4]"
+              type="search"
+              placeholder="বই বা লেখক খুঁজুন..."
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label="বই বা লেখক খুঁজুন"
+            />
+          </form>
         )}
         <Link
           className="relative inline-flex h-[40px] items-center gap-2 rounded-full bg-[#cda653] px-4 text-[13px] font-semibold text-[#351018] transition hover:bg-[#dfbd72] max-[640px]:size-[38px] max-[640px]:justify-center max-[640px]:p-0"

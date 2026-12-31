@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getBookUrl, getWhatsAppUrl } from "../lib/whatsapp";
 import { withBasePath } from "../lib/site";
@@ -93,6 +93,12 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState({});
   const [cartOpen, setCartOpen] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialSearch = params.get("q");
+    if (initialSearch) setSearch(initialSearch);
+  }, []);
 
   const visibleBooks = useMemo(() => {
     const query = search.trim().toLowerCase();
