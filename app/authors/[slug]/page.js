@@ -4,6 +4,7 @@ import authors from "../../../lib/authors";
 import books from "../../../lib/books";
 import { siteUrl, withBasePath } from "../../../lib/site";
 import SiteFooter from "../../SiteFooter";
+import SiteHeader from "../../SiteHeader";
 
 export function generateStaticParams() {
   return authors.map((author) => ({ slug: author.slug }));
@@ -32,16 +33,7 @@ export default async function AuthorDetailPage({ params }) {
 
   return (
     <main className="min-h-screen bg-[#f3f0e8] text-[#351018]">
-      <header className="border-b border-white/10 bg-[#401018] text-[#fffaf0]">
-        <div className="mx-auto flex min-h-[72px] max-w-[1180px] items-center justify-between px-6 max-[640px]:px-4">
-          <Link className="font-serif text-[16px] font-bold" href="/">
-            অন্ত্যমিল প্রকাশনী
-          </Link>
-          <Link className="text-[12px] font-semibold text-[#8f2638]" href="/authors/">
-            ← লেখকবৃন্দ
-          </Link>
-        </div>
-      </header>
+      <SiteHeader search />
 
       <section className="mx-auto grid max-w-[1180px] grid-cols-[320px_1fr] gap-[54px] px-6 py-[72px] max-[760px]:grid-cols-1 max-[760px]:gap-8 max-[640px]:px-4 max-[640px]:py-10">
         <div>

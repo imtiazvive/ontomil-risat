@@ -6,6 +6,7 @@ import books from "../../../lib/books";
 import { getBookUrl, getWhatsAppUrl } from "../../../lib/whatsapp";
 import { withBasePath } from "../../../lib/site";
 import SiteFooter from "../../SiteFooter";
+import SiteHeader from "../../SiteHeader";
 
 const previewPages = [
   {
@@ -133,13 +134,8 @@ export default function BookReader({ book }) {
   }
 
   return (
-    <main className="min-h-screen bg-cream px-[7.2%] pb-9 max-[640px]:px-[5%] max-[640px]:pb-[25px]">
-      <header className="flex min-h-[76px] items-center justify-between border-b border-line max-[640px]:min-h-[65px]">
-        <Link className="inline-flex items-center gap-2.5" href="/">
-          <img className="h-[50px] w-[63px] rounded-md bg-[#fffaf0] p-1 object-contain max-[640px]:h-11 max-[640px]:w-[55px]" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
-        </Link>
-        <Link className="inline-flex min-h-10 items-center rounded-sm border border-[#dcd7cb] bg-paper px-3 text-[13px] text-[#6b5d59] transition hover:border-green hover:text-green max-[640px]:min-h-9 max-[640px]:px-2 max-[640px]:text-[11px]" href="/#books">← বইয়ের সংগ্রহে ফিরুন</Link>
-      </header>
+    <main className="min-h-screen bg-[#fcfaf5] pb-9 max-[640px]:pb-[25px]">
+      <SiteHeader search />
 
       <section className="px-4 pt-[34px] pb-[21px] text-center max-[640px]:px-0 max-[640px]:pt-[27px] max-[640px]:pb-[17px]">
         <span className="text-[11px] font-bold text-[#8f2638]">বইয়ের নমুনা পাঠ</span>

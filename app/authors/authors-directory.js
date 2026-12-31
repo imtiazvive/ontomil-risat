@@ -5,6 +5,7 @@ import Link from "next/link";
 import authors from "../../lib/authors";
 import { withBasePath } from "../../lib/site";
 import SiteFooter from "../SiteFooter";
+import SiteHeader from "../SiteHeader";
 
 const socialLinks = [
   {
@@ -120,75 +121,7 @@ export default function AuthorsDirectory() {
 
   return (
     <main className="min-h-screen bg-[#f3f0e8] text-[#351018]">
-      <header className="sticky top-0 z-10 border-b border-[#d7d0c7] bg-[#401018] text-[#fffaf0] backdrop-blur-xl">
-        <div className="mx-auto flex min-h-[72px] max-w-[1240px] items-center justify-between gap-5 px-7 max-[640px]:px-4">
-          <Link className="flex shrink-0 items-center gap-3" href="/" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
-            <span className="grid h-[48px] w-[58px] place-items-center overflow-hidden rounded-md bg-[#fffaf0] p-1">
-              <img src={withBasePath("/ontomil-logo.svg")} alt="" className="h-full w-full object-contain" width="180" height="144" />
-            </span>
-            <span className="leading-tight">
-              <span className="block font-serif text-[16px] font-bold text-[#fffaf0]">অন্ত্যমিল প্রকাশনী</span>
-              <span className="mt-1 block text-[9px] font-semibold tracking-[.16em] text-[#d9b866]">ONTY MIL PROKASHONI</span>
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-6 text-[12px] font-medium text-[#f3e7dd] max-[760px]:hidden" aria-label="প্রধান নেভিগেশন">
-            <Link className="transition hover:text-[#d9b866]" href="/">হোম</Link>
-            <Link className="transition hover:text-[#d9b866]" href="/#books">বইসমূহ</Link>
-            <Link className="text-[#d9b866]" href="/authors/">লেখকবৃন্দ</Link>
-            <Link className="transition hover:text-[#d9b866]" href="/#about">আমাদের সম্পর্কে</Link>
-            <Link className="transition hover:text-[#d9b866]" href="/#visit">যোগাযোগ</Link>
-          </nav>
-
-          <button
-            className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#cfc5b9] text-[#45121b] min-[761px]:hidden"
-            type="button"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-author-menu"
-            aria-label={menuOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            </svg>
-          </button>
-        </div>
-        {menuOpen && (
-          <div
-            className="fixed inset-0 z-30 bg-[rgba(21,12,10,.5)] min-[761px]:hidden"
-            role="dialog"
-            aria-modal="true"
-            aria-label="মোবাইল নেভিগেশন"
-            onClick={(event) => {
-              if (event.target === event.currentTarget) setMenuOpen(false);
-            }}
-          >
-            <aside id="mobile-author-menu" className="animate-drawer-in absolute top-0 right-0 flex h-full w-[min(88vw,360px)] flex-col overflow-y-auto border-l border-[#d7d0c7] bg-[#f5f1eb] px-5 py-5 shadow-2xl">
-              <div className="mb-5 flex items-center justify-between border-b border-[#ded6cc] pb-4">
-                <span className="font-serif text-lg font-semibold text-[#351018]">মেনু</span>
-                <button
-                  className="grid size-9 place-items-center rounded-full border border-[#d2c9bf] text-[#45121b]"
-                  type="button"
-                  aria-label="মেনু বন্ধ করুন"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                    <path d="m6 6 12 12M18 6 6 18" />
-                  </svg>
-                </button>
-              </div>
-              <AuthorSearch query={query} onQueryChange={setQuery} label="মেনুতে লেখক বা বই খুঁজুন" />
-              <nav className="mt-5 flex flex-col gap-1 text-sm" aria-label="মোবাইল নেভিগেশন">
-                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/" onClick={() => setMenuOpen(false)}>হোম</Link>
-                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#books" onClick={() => setMenuOpen(false)}>বইসমূহ</Link>
-                <Link className="rounded-lg px-3 py-3 font-semibold text-[#8f2638] hover:bg-white/70" href="/authors/" onClick={() => setMenuOpen(false)}>লেখকবৃন্দ</Link>
-                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#about" onClick={() => setMenuOpen(false)}>আমাদের সম্পর্কে</Link>
-                <Link className="rounded-lg px-3 py-3 hover:bg-white/70" href="/#visit" onClick={() => setMenuOpen(false)}>যোগাযোগ</Link>
-              </nav>
-            </aside>
-          </div>
-        )}
-      </header>
+      <SiteHeader search />
 
       <section className="bg-[#f3f0e8] px-6 pb-7 pt-9 text-center max-[640px]:px-4 max-[640px]:pt-8">
         <h1 className="mb-1 font-serif text-[clamp(36px,5vw,48px)] font-medium text-[#351018]">লেখকবৃন্দ</h1>
