@@ -6,7 +6,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="border-t border-white/10 bg-[#351018] text-[#f3e7dd]">
-      <div className="mx-auto grid w-full max-w-[1240px] grid-cols-[1fr_.8fr_1.2fr_.9fr] items-start gap-8 px-[7.2%] py-9 max-[1000px]:gap-5 max-[1000px]:px-[5%] max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
+      <div className="mx-auto grid w-full grid-cols-[1fr_.8fr_1.2fr_.9fr] items-start gap-8 px-[7.2%] py-9 max-[1000px]:gap-5 max-[1000px]:px-[5%] max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7 max-[640px]:px-[6%] max-[640px]:py-7">
         <div className="flex items-center gap-3 max-[760px]:col-span-2">
           <Link className="grid h-[52px] w-[65px] shrink-0 place-items-center overflow-hidden rounded-[7px] bg-[#fffaf0] p-1" href="/" aria-label="অন্ত্যমিল প্রকাশনী — হোম">
             <img className="h-full w-full object-contain" src={withBasePath("/ontomil-logo.svg")} alt="অন্ত্যমিল প্রকাশনী" width="180" height="144" />
