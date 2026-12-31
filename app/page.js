@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getBookUrl, getWhatsAppUrl } from "../lib/whatsapp";
 import { withBasePath } from "../lib/site";
 import books from "../lib/books";
+import authors from "../lib/authors";
 
 const categories = [
   "সব বই",
@@ -188,7 +189,7 @@ export default function Home() {
           </span>
           <span className="leading-tight">
             <span className="block font-serif text-[15px] font-semibold max-[640px]:text-[13px]">অন্ত্যমিল প্রকাশনী</span>
-            <span className="mt-1 block text-[8px] font-semibold tracking-[.15em] text-[#d9b866] max-[640px]:text-[7px]">ONTY MIL PROKASHONI</span>
+            <span className="mt-1 block text-[8px] font-semibold tracking-[.15em] text-[#d9b866] max-[640px]:text-[7px]">ONTYMIL PROKASHONI</span>
           </span>
         </a>
         <nav className="flex gap-[27px] text-[13px] font-medium text-[#f3e7dd] max-[1050px]:gap-4 max-[760px]:hidden" aria-label="প্রধান নেভিগেশন">
@@ -244,20 +245,6 @@ export default function Home() {
               <BookSymbol /> পাণ্ডুলিপি পাঠান
             </a>
           </div>
-          <div className="mt-9 grid max-w-[500px] grid-cols-3 border-t border-[#f5e8dc]/15 pt-5 max-[640px]:mt-7 max-[640px]:pt-4">
-            <div>
-              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">{formatNumber(books.length)}টি</strong>
-              <span className="text-[11px] text-[#e1d1c5]">প্রকাশিত বই</span>
-            </div>
-            <div>
-              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">{formatNumber(new Set(books.map((book) => book.author)).size)} জন</strong>
-              <span className="text-[11px] text-[#e1d1c5]">গুণী লেখক</span>
-            </div>
-            <div>
-              <strong className="block font-serif text-[27px] font-semibold text-[#d9b866]">৫ পৃষ্ঠা</strong>
-              <span className="text-[11px] text-[#e1d1c5]">বইয়ের নমুনা</span>
-            </div>
-          </div>
         </div>
         <div className="relative mx-auto h-[430px] w-full max-w-[510px] max-[1000px]:h-[390px] max-[760px]:h-[340px] max-[640px]:h-[300px]">
           <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#d6b66e]/10 max-[640px]:h-[240px] max-[640px]:w-[240px]" />
@@ -274,89 +261,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="flex min-h-[82px] items-center justify-around border-y border-line bg-[#f6f3ec] px-[10%] py-5 max-[640px]:min-h-0 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-5 max-[640px]:px-[5%]" aria-label="আমাদের অঙ্গীকার">
-        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange"><BookSymbol /></span><span>লেখকের পাণ্ডুলিপি</span></div>
-        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange">↗</span><span>প্রকাশনা ও বইয়ের অর্ডার</span></div>
-        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:hidden"><span className="text-[17px] text-orange">♡</span><span>লেখক ও পাঠকের জন্য</span></div>
-      </section>
-
-      <section className="bg-[#f3f0e8] px-[9.5%] py-[88px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:py-[62px]" id="publish">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-[.9fr_1.1fr] items-center gap-[8%] max-[900px]:gap-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-8">
-          <div>
-            <span className="text-[11px] font-bold text-[#8f2638]">আমাদের সম্পর্কে</span>
-            <h2 className="mt-3 mb-4 font-serif text-[clamp(35px,3.4vw,47px)] font-medium leading-[1.4] max-[640px]:text-[37px]">শুধু বই ছাপা নয়,<br />মননশীল পাঠক তৈরির<br /><em className="text-orange not-italic">নিরন্তর প্রয়াস।</em></h2>
-            <p className="mb-5 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
-              অন্ত্যমিল প্রকাশনী বাংলা সাহিত্যের বৈচিত্র্য ও সৃজনশীল লেখাকে
-              পাঠকের কাছে পৌঁছে দিতে কাজ করে। আমরা বিশ্বাস করি, একটি ভালো
-              বই ভাবনার জগৎকে প্রসারিত করে এবং সমাজের একাকিত্ব দূর করতে সাহায্য করে।
-            </p>
-            <p className="mb-7 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
-              প্রবন্ধ, অনুবাদ, কবিতা, গল্প—বিভিন্ন ধরনের লেখা নিয়ে আমরা
-              মননশীল পাঠকের জন্য বই প্রকাশের চেষ্টা করি।
-            </p>
-            <div className="grid grid-cols-3 gap-3 max-[520px]:gap-2">
-              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
-                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">{formatNumber(books.length)}টি</strong>
-                <span className="text-[10px] text-muted">প্রকাশিত বই</span>
-              </div>
-              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
-                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">{formatNumber(new Set(books.map((book) => book.author)).size)} জন</strong>
-                <span className="text-[10px] text-muted">গুণী লেখক</span>
-              </div>
-              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
-                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">৫ পৃষ্ঠা</strong>
-                <span className="text-[10px] text-muted">নমুনা পাঠ</span>
-              </div>
-            </div>
-          </div>
-
-          <form className="rounded-[18px] border border-[#d9b866]/25 bg-[#3b1018] p-7 text-[#fffaf0] shadow-[0_14px_40px_rgba(55,16,24,.2)] max-[640px]:p-5" onSubmit={submitPublishingProposal}>
-            <div className="mb-5">
-              <span className="text-[10px] font-bold text-[#d9b866]">প্রাথমিক তথ্য</span>
-              <h3 className="mt-1 mb-2 font-serif text-[27px] font-semibold text-[#d9b866]">পাণ্ডুলিপি পাঠান</h3>
-              <p className="mb-0 text-[11px] leading-[1.7] text-[#e2d1c5]">
-                আপনার লেখা বই হিসেবে প্রকাশ করতে চান? নিচের তথ্যগুলো দিন,
-                প্রস্তাবটি আমরা পর্যালোচনা করে যোগাযোগ করব।
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
-              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
-                লেখকের নাম
-                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="authorName" autoComplete="name" placeholder="আপনার পূর্ণ নাম" required />
-              </label>
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
-                ইমেইল ঠিকানা
-                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="email" type="email" autoComplete="email" placeholder="example@email.com" required />
-              </label>
-              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
-                আপনার বইয়ের ধরন
-                <select className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition focus:border-[#d9b866]" name="category" defaultValue="" required>
-                  <option value="" disabled>ধরন বেছে নিন</option>
-                  <option>উপন্যাস</option>
-                  <option>গল্প</option>
-                  <option>কবিতা</option>
-                  <option>শিশু-কিশোর</option>
-                  <option>প্রবন্ধ / গবেষণা</option>
-                  <option>অন্যান্য</option>
-                </select>
-              </label>
-              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
-                পাণ্ডুলিপির সংক্ষিপ্ত বিবরণ
-                <textarea className="min-h-[112px] w-full resize-y rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 py-2.5 text-[13px] font-normal leading-[1.7] text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="summary" maxLength={700} placeholder="বইটির মূল বিষয়বস্তু ও পাঠক সম্পর্কে লিখুন" required />
-              </label>
-            </div>
-            <button className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-[#cda653] px-5 text-[13px] font-bold text-[#351018] transition hover:-translate-y-0.5 hover:bg-[#dfbd72]" type="submit">
-              <EmailIcon /> পাণ্ডুলিপি জমা দিন <span aria-hidden="true">↗</span>
-            </button>
-            <p className="mt-3 mb-0 text-center text-[10px] leading-[1.7] text-[#e2d1c5]">সাবমিট করলে আপনার ইমেইল অ্যাপে খসড়া খুলবে। ফাইলটি সংযুক্ত করে Send করুন।</p>
-            <a className="mt-2 inline-flex w-full items-center justify-center gap-1.5 text-[11px] text-[#e5c779] transition hover:text-white" href={`mailto:${publishingEmail}`}>
-              <EmailIcon size={14} /> {publishingEmail}
-            </a>
-          </form>
-        </div>
-      </section>
-
-      <section className="px-[9.5%] pt-[92px] pb-[104px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:pt-[66px] max-[640px]:pb-[72px]" id="books">
+       <section className="px-[9.5%] pt-[92px] pb-[104px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:pt-[66px] max-[640px]:pb-[72px]" id="books">
         <div className="mb-[34px] flex items-end justify-between max-[640px]:mb-6 max-[640px]:flex-col max-[640px]:items-start max-[640px]:gap-3">
           <div>
             <span className="text-[11px] font-bold text-[#8f2638]">আমাদের বইয়ের সংগ্রহ</span>
@@ -437,6 +342,133 @@ export default function Home() {
             </button>
           </div>
         )}
+      </section>
+
+      <section className="flex min-h-[82px] items-center justify-around border-y border-line bg-[#f6f3ec] px-[10%] py-5 max-[640px]:min-h-0 max-[640px]:flex-wrap max-[640px]:justify-center max-[640px]:gap-5 max-[640px]:px-[5%]" aria-label="আমাদের অঙ্গীকার">
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange"><BookSymbol /></span><span>লেখকের পাণ্ডুলিপি</span></div>
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:gap-1.5"><span className="text-[17px] text-orange">↗</span><span>প্রকাশনা ও বইয়ের অর্ডার</span></div>
+        <div className="flex items-center gap-2.5 text-xs text-[#5f514e] max-[640px]:hidden"><span className="text-[17px] text-orange">♡</span><span>লেখক ও পাঠকের জন্য</span></div>
+      </section>
+
+      <section className="bg-[#f3f0e8] px-[9.5%] py-[88px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:py-[62px]" id="publish">
+        <div className="mx-auto grid max-w-[1180px] grid-cols-[.9fr_1.1fr] items-center gap-[8%] max-[900px]:gap-[5%] max-[760px]:grid-cols-1 max-[760px]:gap-8">
+          <div>
+            <span className="text-[11px] font-bold text-[#8f2638]">আমাদের সম্পর্কে</span>
+            <h2 className="mt-3 mb-4 font-serif text-[clamp(35px,3.4vw,47px)] font-medium leading-[1.4] max-[640px]:text-[37px]">শুধু বই ছাপা নয়,<br />মননশীল পাঠক তৈরির<br /><em className="text-orange not-italic">নিরন্তর প্রয়াস।</em></h2>
+            <p className="mb-5 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
+              অন্ত্যমিল প্রকাশনী বাংলা সাহিত্যের বৈচিত্র্য ও সৃজনশীল লেখাকে
+              পাঠকের কাছে পৌঁছে দিতে কাজ করে। আমরা বিশ্বাস করি, একটি ভালো
+              বই ভাবনার জগৎকে প্রসারিত করে এবং সমাজের একাকিত্ব দূর করতে সাহায্য করে।
+            </p>
+            <p className="mb-7 max-w-[510px] text-[13px] leading-[1.9] text-[#716662]">
+              প্রবন্ধ, অনুবাদ, কবিতা, গল্প—বিভিন্ন ধরনের লেখা নিয়ে আমরা
+              মননশীল পাঠকের জন্য বই প্রকাশের চেষ্টা করি।
+            </p>
+            <div className="grid grid-cols-3 gap-3 max-[520px]:gap-2">
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">{formatNumber(books.length)}টি</strong>
+                <span className="text-[10px] text-muted">প্রকাশিত বই</span>
+              </div>
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">১২ জন</strong>
+                <span className="text-[10px] text-muted">গুণী লেখক</span>
+              </div>
+              <div className="rounded-lg border border-[#e4ddcf] bg-[#fcfaf5]/70 px-3 py-4 text-center max-[520px]:px-2">
+                <strong className="block font-serif text-[25px] font-semibold text-[#351018]">৬টি</strong>
+                <span className="text-[10px] text-muted">পাণ্ডুলিপি পুরস্কার</span>
+              </div>
+            </div>
+          </div>
+
+          <form className="rounded-[18px] border border-[#d9b866]/25 bg-[#3b1018] p-7 text-[#fffaf0] shadow-[0_14px_40px_rgba(55,16,24,.2)] max-[640px]:p-5" onSubmit={submitPublishingProposal}>
+            <div className="mb-5">
+              <span className="text-[10px] font-bold text-[#d9b866]">প্রাথমিক তথ্য</span>
+              <h3 className="mt-1 mb-2 font-serif text-[27px] font-semibold text-[#d9b866]">পাণ্ডুলিপি পাঠান</h3>
+              <p className="mb-0 text-[11px] leading-[1.7] text-[#e2d1c5]">
+                আপনার লেখা বই হিসেবে প্রকাশ করতে চান? নিচের তথ্যগুলো দিন,
+                প্রস্তাবটি আমরা পর্যালোচনা করে যোগাযোগ করব।
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 max-[520px]:grid-cols-1">
+              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
+                লেখকের নাম
+                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="authorName" autoComplete="name" placeholder="আপনার পূর্ণ নাম" required />
+              </label>
+              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
+                ইমেইল ঠিকানা
+                <input className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="email" type="email" autoComplete="email" placeholder="example@email.com" required />
+              </label>
+              <label className="grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4]">
+                আপনার বইয়ের ধরন
+                <select className="min-h-11 w-full rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 text-[13px] font-normal text-white outline-none transition focus:border-[#d9b866]" name="category" defaultValue="" required>
+                  <option value="" disabled>ধরন বেছে নিন</option>
+                  <option>উপন্যাস</option>
+                  <option>গল্প</option>
+                  <option>কবিতা</option>
+                  <option>শিশু-কিশোর</option>
+                  <option>প্রবন্ধ / গবেষণা</option>
+                  <option>অন্যান্য</option>
+                </select>
+              </label>
+              <label className="col-span-2 grid gap-1.5 text-[11px] font-semibold text-[#f0dfd4] max-[520px]:col-span-1">
+                পাণ্ডুলিপির সংক্ষিপ্ত বিবরণ
+                <textarea className="min-h-[112px] w-full resize-y rounded-md border border-[#e1c98d]/30 bg-[#4b1a24] px-3 py-2.5 text-[13px] font-normal leading-[1.7] text-white outline-none transition placeholder:text-white/55 focus:border-[#d9b866]" name="summary" maxLength={700} placeholder="বইটির মূল বিষয়বস্তু ও পাঠক সম্পর্কে লিখুন" required />
+              </label>
+            </div>
+            <button className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-md bg-[#cda653] px-5 text-[13px] font-bold text-[#351018] transition hover:-translate-y-0.5 hover:bg-[#dfbd72]" type="submit">
+              <EmailIcon /> পাণ্ডুলিপি জমা দিন <span aria-hidden="true">↗</span>
+            </button>
+            <p className="mt-3 mb-0 text-center text-[10px] leading-[1.7] text-[#e2d1c5]">সাবমিট করলে আপনার ইমেইল অ্যাপে খসড়া খুলবে। ফাইলটি সংযুক্ত করে Send করুন।</p>
+            <a className="mt-2 inline-flex w-full items-center justify-center gap-1.5 text-[11px] text-[#e5c779] transition hover:text-white" href={`mailto:${publishingEmail}`}>
+              <EmailIcon size={14} /> {publishingEmail}
+            </a>
+          </form>
+        </div>
+      </section>
+
+      <section className="bg-[#e7e1d9] px-[9.5%] py-[88px] max-[900px]:px-[6%] max-[640px]:px-[5%] max-[640px]:py-[62px]" id="authors">
+        <div className="mb-[34px] text-center max-[640px]:mb-7">
+          <span className="text-[11px] font-bold text-[#8f2638]">অন্ত্যমিলের কলমযাত্রা</span>
+          <h2 className="mt-3 mb-3 font-serif text-[clamp(35px,3.4vw,47px)] font-medium leading-[1.35] max-[640px]:text-[37px]">
+            আমাদের <em className="text-orange not-italic">লেখকবৃন্দ</em>
+          </h2>
+          <p className="mx-auto mb-0 max-w-[520px] text-[13px] leading-[1.8] text-[#716662]">
+            লেখা ও ভাবনার পেছনের মানুষদের পরিচিত হোন।
+          </p>
+        </div>
+
+        <div className="author-marquee" aria-label="লেখকবৃন্দ">
+          <div className="author-marquee-track">
+            {[...authors, ...authors].map((author, index) => (
+              <Link
+                className="author-marquee-card group"
+                href={`/authors/${author.slug}/`}
+                key={`${author.slug}-${index}`}
+                aria-label={`${author.name} — বিস্তারিত দেখুন`}
+              >
+                <span className="author-marquee-avatar">
+                  <img
+                    className="size-full rounded-full object-cover"
+                    src={withBasePath(author.image)}
+                    alt={author.name}
+                    style={{ objectPosition: "center 28%" }}
+                    loading={index < 8 ? "eager" : "lazy"}
+                  />
+                </span>
+                <h3 className="mt-4 mb-0 font-serif text-[16px] font-semibold leading-[1.45] text-[#351018] transition group-hover:text-[#8f2638] max-[640px]:text-[15px]">
+                  {author.name}
+                </h3>
+                {author.qualifier && <span className="mt-1 text-[10px] font-medium text-[#8f2638]">({author.qualifier})</span>}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 text-center">
+          <a className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-[#8f2638] px-5 text-[12px] font-semibold text-[#8f2638] transition hover:bg-[#8f2638] hover:text-white" href="/authors/">
+            সব লেখকের পরিচিতি দেখুন <span className="ml-2" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
 
       <section className="relative grid grid-cols-2 items-center gap-[10%] bg-[#f1eee6] px-[11%] pt-[88px] pb-[94px] max-[900px]:gap-[7%] max-[900px]:px-[8%] max-[640px]:grid-cols-1 max-[640px]:gap-8 max-[640px]:px-[6%] max-[640px]:pt-[70px] max-[640px]:pb-[62px]" id="about">

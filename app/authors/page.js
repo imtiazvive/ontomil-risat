@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export const metadata = {
   title: "লেখকবৃন্দ | অন্ত্যমিল প্রকাশনী",
-  description: "অন্ত্যমিল প্রকাশনীর লেখক ও তাঁদের প্রকাশিত বইয়ের পরিচিতি।",
+  description: "অন্ত্যমিল প্রকাশনীর লেখকবৃন্দ ও তাঁদের সাহিত্য পরিচিতি।",
   alternates: { canonical: `${siteUrl}authors/` },
 };
 

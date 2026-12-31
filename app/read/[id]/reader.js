@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import books from "../../../lib/books";
 import { getBookUrl, getWhatsAppUrl } from "../../../lib/whatsapp";
 import { withBasePath } from "../../../lib/site";
+import SiteFooter from "../../SiteFooter";
 
 const previewPages = [
   {
@@ -43,6 +44,19 @@ const previewPages = [
     ],
   },
 ];
+
+const bookPreviewPages = {
+  13: [
+    {
+      heading: "আমার খোঁজে",
+      paragraphs: [
+        "বইটির নাম—“আমার খোঁজে”। কথার ভেতর দিয়ে কিছু প্রশ্ন, স্মৃতি ও অনুভূতির সন্ধান চলছে।",
+        "নিজের চিন্তা, নিজের পথ এবং হারিয়ে যাওয়া সময়ের প্রতিচ্ছবি ধীরে ধীরে এই পাতাগুলোতে ফুটে উঠেছে।",
+      ],
+    },
+    ...previewPages.slice(1),
+  ],
+};
 
 const bengaliNumber = (number) => number.toLocaleString("bn-BD");
 const formatPrice = (price) => `৳${price.toLocaleString("bn-BD")}`;
@@ -83,7 +97,8 @@ export default function BookReader({ book }) {
   const [suggestedBooks, setSuggestedBooks] = useState([]);
   const viewerRef = useRef(null);
   const pageRefs = useRef([]);
-  const isLocked = page > previewPages.length;
+  const activePreviewPages = bookPreviewPages[book.id] || previewPages;
+  const isLocked = page > activePreviewPages.length;
 
   useEffect(() => {
     const candidates = books.filter((item) => item.id !== book.id);
@@ -137,13 +152,14 @@ export default function BookReader({ book }) {
       </section>
 
       <section className="mx-auto w-full max-w-[760px]" aria-label="বই পড়ার অংশ">
+        {/*
         <div
           ref={viewerRef}
           className="max-h-[76vh] min-h-[440px] snap-y snap-mandatory space-y-4 overflow-y-auto overscroll-contain scroll-smooth pr-2 max-[640px]:max-h-[68vh] max-[640px]:min-h-[390px] max-[640px]:pr-1"
           aria-label="পাঁচ পৃষ্ঠার নমুনা বই ভিউয়ার; স্ক্রল করে পড়ুন"
           tabIndex={0}
         >
-          {previewPages.map((content, index) => (
+          {activePreviewPages.map((content, index) => (
             <article
               className="animate-paper-arrive flex min-h-[620px] snap-start flex-col border border-[#e5dfd1] bg-[#fffdf8] px-12 pt-[25px] pb-[19px] shadow-[0_9px_28px_rgba(49,48,36,.1)] max-[640px]:min-h-[530px] max-[640px]:px-[19px] max-[640px]:pt-[17px] max-[640px]:pb-[14px]"
               data-page={index + 1}
@@ -152,7 +168,11 @@ export default function BookReader({ book }) {
             >
               <img
                 className="animate-paper-text mx-auto block h-auto w-full max-w-[650px] shadow-[0_2px_12px_rgba(49,48,36,.08)]"
-                src={withBasePath(`/book-pages/sample-page-${index + 1}.jpg`)}
+                src={withBasePath(
+                  book.id === 13 && index === 0
+                    ? book.cover
+                    : `/book-pages/sample-page-${index + 1}.jpg`,
+                )}
                 alt={`পৃষ্ঠা ${bengaliNumber(index + 1)} — ${content.heading}. ${content.paragraphs.join(" ")}`}
                 width="900"
                 height="1200"
@@ -163,8 +183,8 @@ export default function BookReader({ book }) {
           ))}
           <div
             className="flex min-h-[430px] snap-start flex-col items-center justify-center border border-[#e5dfd1] bg-[#fffdf8] px-8 py-10 text-center shadow-[0_9px_28px_rgba(49,48,36,.1)] max-[640px]:min-h-[390px] max-[640px]:px-4"
-            data-page={previewPages.length + 1}
-            ref={(element) => { pageRefs.current[previewPages.length] = element; }}
+            data-page={activePreviewPages.length + 1}
+            ref={(element) => { pageRefs.current[activePreviewPages.length] = element; }}
           >
             <span className="mb-[17px] grid size-[54px] place-items-center rounded-full bg-[#f1eee6] text-green"><LockIcon /></span>
             <span className="text-[11px] font-bold text-[#8f2638]">নমুনা পাঠ শেষ</span>
@@ -186,7 +206,7 @@ export default function BookReader({ book }) {
             ← আগের পৃষ্ঠা
           </button>
           <div className="flex items-center gap-[7px] max-[640px]:order-first max-[640px]:w-full max-[640px]:justify-center" aria-label={`পৃষ্ঠা ${bengaliNumber(page)}; ৫টি বিনামূল্যের পৃষ্ঠা`}>
-            {previewPages.map((_, index) => (
+            {activePreviewPages.map((_, index) => (
               <button
                 className={`grid size-[30px] place-items-center rounded-full border text-[11px] transition hover:-translate-y-0.5 ${page === index + 1 ? "border-green bg-green text-white" : page > index + 1 ? "border-[#c9ac83] bg-paper text-green" : "border-[#ded9ce] bg-paper text-[#717469]"}`}
                 key={index}
@@ -197,25 +217,36 @@ export default function BookReader({ book }) {
                 {bengaliNumber(index + 1)}
               </button>
             ))}
-            <button className={`grid size-[30px] place-items-center rounded-full border transition ${isLocked ? "border-[#9f2d3d] bg-[#f6e8df] text-[#8f2638]" : "border-[#ded9ce] text-[#858579] hover:border-green hover:text-green"}`} type="button" onClick={() => goToPage(previewPages.length + 1)} aria-label="লক করা পৃষ্ঠা দেখুন">
+            <button className={`grid size-[30px] place-items-center rounded-full border transition ${isLocked ? "border-[#9f2d3d] bg-[#f6e8df] text-[#8f2638]" : "border-[#ded9ce] text-[#858579] hover:border-green hover:text-green"}`} type="button" onClick={() => goToPage(activePreviewPages.length + 1)} aria-label="লক করা পৃষ্ঠা দেখুন">
               <LockIcon />
             </button>
           </div>
           <button
             className="inline-flex min-h-[38px] items-center gap-[7px] border border-[#dcd7cb] bg-paper px-3 text-xs transition hover:border-green hover:text-green disabled:cursor-not-allowed disabled:opacity-40 max-[640px]:min-h-9 max-[640px]:text-[11px]"
             type="button"
-            onClick={() => goToPage(Math.min(previewPages.length + 1, page + 1))}
+            onClick={() => goToPage(Math.min(activePreviewPages.length + 1, page + 1))}
             disabled={isLocked}
           >
             পরের পৃষ্ঠা →
-            {page === previewPages.length && <span className="inline-flex"><LockIcon /></span>}
+            {page === activePreviewPages.length && <span className="inline-flex"><LockIcon /></span>}
           </button>
         </div>
         <p className="mt-2 mb-0 text-center text-[11px] text-[#858579]">
           {isLocked
             ? "এই পৃষ্ঠাটি পড়তে সম্পূর্ণ বইটি অর্ডার করুন।"
-            : `${bengaliNumber(page)} / ${bengaliNumber(previewPages.length)}টি বিনামূল্যের পৃষ্ঠা`}
+            : `${bengaliNumber(page)} / ${bengaliNumber(activePreviewPages.length)}টি বিনামূল্যের পৃষ্ঠা`}
         </p>
+        */}
+        <div className="flex min-h-[440px] flex-col items-center justify-center border border-[#e5dfd1] bg-[#fffdf8] px-6 py-12 text-center shadow-[0_9px_28px_rgba(49,48,36,.1)] max-[640px]:min-h-[390px]">
+          <span className="mb-4 grid size-[58px] place-items-center rounded-full bg-[#f1eee6] font-serif text-[24px] font-semibold text-[#8f2638]">অ</span>
+          <h2 className="mb-2 font-serif text-[clamp(28px,4vw,38px)] font-semibold">শিগগিরই আসছে</h2>
+          <p className="mb-6 max-w-[420px] text-[13px] leading-[1.8] text-muted">
+            এই বইয়ের নমুনা পাঠ খুব শিগগিরই প্রকাশ করা হবে।
+          </p>
+          <button className="inline-flex min-h-[47px] items-center justify-center gap-[11px] rounded-sm bg-green px-[19px] text-[13px] font-semibold text-white transition hover:bg-[#5a1b27]" type="button" onClick={() => orderOnWhatsApp(book)}>
+            <WhatsAppIcon /> বইটি অর্ডার করুন · {formatPrice(book.price)}
+          </button>
+        </div>
       </section>
 
       <section className="mx-auto mt-10 w-full max-w-[1000px]" aria-labelledby="suggested-books-heading">
@@ -249,6 +280,7 @@ export default function BookReader({ book }) {
           <WhatsAppIcon /> সম্পূর্ণ বই অর্ডার করুন · {formatPrice(book.price)}
         </button>
       </footer>
+      <SiteFooter />
     </main>
   );
 }
